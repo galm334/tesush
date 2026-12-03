@@ -1,0 +1,1076 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fa">
+  <meta name="description" content="Trace citation evidence, commission independent evaluations and explore creator licensing in the CiteGraph demo.">
+  <title>CiteGraph · Overview</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%2316171c'/%3E%3Cpath d='m8 24 9-13 8 14 7-11M8 24l17 1M17 11l15 3' stroke='%23e6ac43' stroke-width='2' fill='none'/%3E%3Cg fill='%23e6ac43'%3E%3Ccircle cx='8' cy='24' r='3'/%3E%3Ccircle cx='17' cy='11' r='3'/%3E%3Ccircle cx='25' cy='25' r='3'/%3E%3Ccircle cx='32' cy='14' r='3'/%3E%3C/g%3E%3C/svg%3E">
+  <style>:root{
+ --paper:#f6f7fa;--bg:var(--paper);--panel:#fff;--ink:#17191e;--txt:var(--ink);--dark:#16171c;--muted:#61666f;--dim:#3b3f46;--line:#dfe2e7;--line2:#cdd1d8;--amber:#c47a15;--amber-soft:#f7ecd6;--gold:#a46611;--amber-hi:#e6ac43;
+ --sans:"IBM Plex Sans","Segoe UI",Arial,sans-serif;--serif:"Source Serif 4",Georgia,"Times New Roman",serif;--mono:"IBM Plex Mono",Consolas,"Courier New",monospace;--sidebar-width:219px;
+ color-scheme:light;font:16px/1.55 var(--sans);color:var(--ink);background:var(--paper)
+}
+*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit;color:inherit}button,select,summary,a[href],label:has(input[type=checkbox]){cursor:pointer}a{color:inherit}button{border:0;background:none}input,select,textarea{max-width:100%}button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #b57318;outline-offset:3px}button:disabled{cursor:not-allowed;opacity:.55}p{margin:0 0 1em}h1,h2,h3,h4{margin:0 0 .45em;line-height:1.15;color:var(--ink)}h1,h2{font-family:var(--serif);font-weight:normal;letter-spacing:-.037em}h1{font-size:clamp(2.6rem,4.8vw,4.6rem)}h2{font-size:clamp(1.6rem,2.3vw,2.4rem)}h3{font-size:1.075rem}svg{display:block}button{transition:background-color .18s,border-color .18s,color .18s}a{transition:color .18s}button:hover:not(:disabled){filter:brightness(.97)}[hidden]{display:none!important}::selection{color:#18191b;background:#f2d19b}
+.skip-link{position:fixed;top:-80px;left:12px;padding:10px 18px;background:#fff;z-index:100}.skip-link:focus{top:8px}
+.sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar-width);background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:20}.sidebar-top{display:flex;align-items:center;justify-content:space-between;padding:0 22px;height:85px;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;width:max-content}.brand span{font:600 29px/1 var(--serif);letter-spacing:-1.9px}.sidebar nav{padding:23px 13px;overflow-y:auto}.nav-group+.nav-group{margin-top:31px}.nav-label,.eyebrow{font:600 .71rem/1.35 var(--mono);text-transform:uppercase;letter-spacing:.095em;color:var(--muted)}.nav-label{padding:0 13px;margin-bottom:9px;color:#686d75;font-size:.68rem;letter-spacing:.13em}
+.nav-link{position:relative;display:flex;align-items:center;gap:12px;min-height:44px;padding:9px 13px;text-decoration:none;border:1px solid transparent;border-radius:7px;font-size:.91rem;font-weight:500;color:#50555e}.nav-link+.nav-link{margin-top:2px}.nav-link svg,.guide-btn svg,.top-path svg,.workspace-account svg{width:18px;height:18px;flex:none}.nav-link:hover{background:var(--paper);color:var(--ink)}.nav-link[aria-current=page]{background:#f8efdd;color:#71450b;border-color:#f1e3c8;font-weight:650}.nav-link[aria-current=page] svg{color:#925a0e}.workspace-account{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:17px 16px;width:100%;margin-top:auto;text-align:left;min-height:79px}.workspace-account>span:nth-child(2){flex:1}.workspace-account strong,.workspace-account small{display:block}.workspace-account strong{font-size:.845rem}.workspace-account small{color:var(--muted);font-size:.77rem;margin-top:1px}.workspace-avatar{background:#eff1f5;border:1px solid var(--line);border-radius:9px;display:grid;place-items:center;width:34px;height:34px}.workspace-account>span:last-child{color:var(--muted)}
+.work-area{margin-left:var(--sidebar-width);min-width:0}.topbar{height:67px;border-bottom:1px solid var(--line);padding:0 clamp(20px,3.5vw,60px);display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff}.top-path,.top-actions,.guide-btn{display:flex;align-items:center}.top-path{gap:12px;font-size:.865rem;color:#34383f;font-weight:550}.breadcrumb-root,.breadcrumb-icon,.slash{color:var(--muted);font-weight:400}.slash{color:#b4b8be}.top-actions{gap:17px}.demo-chip{display:inline-flex;align-items:center;gap:8px;color:#675335;font:500 .74rem var(--mono);white-space:nowrap}.demo-chip i{width:6px;height:6px;border-radius:50%;background:var(--amber)}.guide-btn{gap:7px;font-size:.81rem;min-height:44px}.guide-btn span:first-child{color:var(--muted)}.guide-btn:hover,.workspace-account:hover{background:#f5f6f8}.guide-btn{border-radius:5px;padding-inline:7px}
+main{margin:0 auto;padding:clamp(20px,2.75vw,46px) clamp(20px,3.5vw,60px) 74px;max-width:1660px;min-height:calc(100vh - 67px);min-width:0}main:focus{outline:0}.eyebrow{display:block;margin-bottom:9px}.muted{color:var(--muted)}.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2.1vw,28px);min-width:0}.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;text-decoration:none;line-height:1.3;font-size:.875rem;font-weight:620;min-height:42px;padding:9px 16px;background:white;border:1px solid var(--line2);color:#282b30;border-radius:7px}.btn:hover{background:#f5f6f7;border-color:#aeb3b8}.btn.primary,.primary.btn{background:#e8ab48;color:#261b09;border-color:#e0a13a}.btn.primary:hover{background:#e4a139;border-color:#b7812d}.badge{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;background:#f7f8fa;color:#4f555f;font:500 .72rem/1.35 var(--mono);padding:4px 9px}.section-head,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.section-head{margin-bottom:16px}.section-head h2,.section-head h3,.section-head p,.row h3{margin-bottom:0}.grid2{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}.stack{display:grid;gap:15px}.field{display:grid;gap:6px;margin:0 0 13px;min-width:0}.field>span:first-child,.field>label,label.field{font-size:.875rem;font-weight:600}.field input:not([type=checkbox]):not([type=radio]),.field select,.field textarea,input[type=url],input[type=text],input[type=number],input[type=search],input[type=email],textarea,select{border:1px solid #b9bfc8;background:white;border-radius:7px;padding:9px 11px;min-height:42px;font-size:.94rem;font-weight:400}textarea{resize:vertical}input[type=checkbox],input[type=radio]{accent-color:#935b10}.metric{font:500 2.2rem/1.15 var(--serif);letter-spacing:-.04em}.table-wrap{overflow-x:auto;max-width:100%}table{border-collapse:collapse;font-size:.9rem;width:100%}th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line)}th{font-weight:600;color:var(--muted);font-size:.81rem}
+.icon-btn{display:grid;place-items:center;min-width:40px;min-height:40px;border-radius:7px}.icon-btn svg{width:20px;height:20px}.icon-btn:hover{background:#eff1f4}.mobile-open,.mobile-close,.nav-shade{display:none}
+dialog{position:fixed;margin:auto;border:1px solid var(--line2);border-radius:15px;padding:0;color:var(--ink);background:white;width:min(760px,calc(100vw - 28px));max-height:88dvh;box-shadow:0 28px 100px #1117;overflow:auto;overscroll-behavior:contain}dialog::backdrop{background:#181b25a8}.modal-head{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid var(--line);padding:15px 20px 15px 26px;display:flex;align-items:center;justify-content:space-between;gap:12px}.modal-head h2{font-size:1.75rem;margin:0}.modal-head .icon-btn{flex:none}#modal-body{padding:23px 26px 26px;overflow-wrap:anywhere}#modal-body:empty{display:none}#toast{position:fixed;bottom:24px;left:calc(50% + var(--sidebar-width)/2);transform:translateX(-50%);z-index:90;background:#24262c;color:white;border-radius:8px;padding:12px 19px;font-size:.875rem;max-width:calc(100% - 24px);pointer-events:none;width:max-content;box-shadow:0 6px 24px #18203222}#toast:empty{display:none}
+.intro-head{margin:4px 0 27px}.intro-head>p{font-size:1.04rem;max-width:720px;color:var(--muted)}.review-lead{padding:clamp(22px,3.4vw,46px);background:var(--dark);color:#fff;border-radius:12px;margin-bottom:20px}.review-lead .eyebrow{color:#e6ac43}.review-lead h2{font-size:clamp(2rem,3.3vw,3.5rem);color:white;max-width:810px}.review-lead p{color:#d8dade;max-width:830px;margin-bottom:16px}.review-principles{margin:18px 0}.review-principles h3{font-family:var(--serif);font-size:1.55rem;font-weight:normal}.review-principles p,.pilot p{margin-bottom:0;color:#50555e}.pilot{margin:18px 0}.pilot dl{margin:18px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.pilot dt{font:400 2.1rem/1.2 var(--serif);letter-spacing:-.04em}.pilot dd{margin:5px 0 0;font-size:.85rem;color:var(--muted)}.guide-section+.guide-section{margin-top:16px}.guide-option{display:flex;width:100%;align-items:center;text-align:left;gap:13px;padding:13px 0;border-bottom:1px solid var(--line)}.guide-option small,.guide-option strong{display:block}.guide-option small{font-size:.85rem;color:var(--muted);margin-top:3px}.guide-option svg{width:20px;height:20px;color:#82500c}.guide-summary,.settings-copy{color:var(--muted)}.settings-actions{display:flex;flex-wrap:wrap;gap:10px}
+@media(min-width:1600px){:root{--sidebar-width:245px}}
+@media(max-width:1150px){:root{--sidebar-width:194px}.sidebar-top{padding-inline:18px}.sidebar nav{padding-inline:10px}.topbar{padding-inline:24px}main{padding-inline:24px}}
+@media(max-width:850px){:root{--sidebar-width:0px}.sidebar{width:240px;transform:translateX(-105%);transition:transform .2s;visibility:hidden}.nav-open .sidebar{transform:none;visibility:visible}.nav-open .nav-shade{display:block;position:fixed;inset:0;z-index:19;background:#18203266}.mobile-open,.mobile-close{display:grid}.breadcrumb-icon{display:none}.top-path{gap:8px}.topbar{padding-left:12px}.sidebar-top{height:67px}.sidebar nav{padding-top:19px}.topbar{height:60px}main{min-height:calc(100vh - 60px)}}
+@media(max-width:650px){main{padding:18px 14px 54px}.topbar{padding-right:10px}.breadcrumb-root,.slash{display:none}.top-actions{gap:5px}.guide-btn{font-size:.77rem}.demo-chip{font-size:.67rem}.grid2{grid-template-columns:1fr}.pilot dl{grid-template-columns:1fr 1fr}.modal-head{padding:10px 13px 10px 17px}.modal-head h2{font-size:1.4rem}#modal-body{padding:16px}.section-head{align-items:flex-start;flex-wrap:wrap}.card{padding:16px}.row{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important;animation:none!important}}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+    <div class="sidebar-top">
+      <a class="brand" href="#overview" aria-label="CiteGraph home">
+        <svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="10" fill="#18191d"/><path d="m8 24 9-13 8 14 7-11M8 24l17 1M17 11l15 3" stroke="#efb753" stroke-width="1.6" fill="none"/><g fill="#efb753" stroke="#18191d" stroke-width="1.3"><circle cx="8" cy="24" r="3.1"/><circle cx="17" cy="11" r="3.2"/><circle cx="25" cy="25" r="3.7"/><circle cx="32" cy="14" r="2.8"/></g></svg>
+        <span>CiteGraph</span>
+      </a>
+      <button type="button" class="mobile-close icon-btn" aria-label="Close navigation" onclick="toggleNav(false)" data-icon="x"></button>
+    </div>
+    <nav id="nav"></nav>
+    <button class="workspace-account" type="button" onclick="workspaceSettings()"><span class="workspace-avatar" data-icon="workspace"></span><span><strong>Demo workspace</strong><small>Workspace settings</small></span><span data-icon="chevrons"></span></button>
+  </aside>
+  <button type="button" class="nav-shade" aria-label="Close navigation" onclick="toggleNav(false)"></button>
+  <div class="work-area">
+    <header class="topbar">
+      <div class="top-path"><button type="button" id="nav-toggle" class="mobile-open icon-btn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false" onclick="toggleNav(true)" data-icon="menu"></button><span class="breadcrumb-icon" data-icon="panel"></span><span class="breadcrumb-root">Workspace</span><span class="slash">/</span><span id="location-label">Overview</span></div>
+      <div class="top-actions"><span class="demo-chip"><i></i>Demo data</span><button type="button" class="guide-btn" onclick="demoGuide()"><span data-icon="help"></span><span>Demo guide</span></button></div>
+    </header>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <dialog id="modal" aria-labelledby="modal-title"><div class="modal-head"><h2 id="modal-title"></h2><button type="button" aria-label="Close dialog" class="icon-btn" onclick="closeModal()" data-icon="x"></button></div><div id="modal-body"></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+<script>
+(() => {
+  "use strict";
+  const engines = ["ChatGPT", "Gemini", "Perplexity", "Claude"];
+  const cutoff = new Date("2026-12-03T12:00:00Z");
+  const dayMs = 86400000;
+  const verticals = {
+    observability: {name:"Observability", brands:["traceframe.dev","signalbay.dev","orbitlog.dev"], names:["TraceFrame","SignalBay","OrbitLog"], prompts:[
+      ["Which observability tools work best for a growing engineering team?", 1.5],
+      ["What should I shortlist for OpenTelemetry tracing?", 1.5],
+      ["Which observability platforms handle high-cardinality workloads?", 1.25],
+      ["How do trace retention and sampling affect platform costs?", 1]
+    ]},
+    billing: {name:"Usage-based billing", brands:["ledgerlane.dev","meterpath.dev","tierforge.dev"], names:["LedgerLane","MeterPath","TierForge"], prompts:[
+      ["Which metering APIs should a SaaS team shortlist?", 1.5],
+      ["What are the best platforms for hybrid usage-based pricing?", 1.5],
+      ["Which billing APIs handle out-of-order usage events?", 1.25],
+      ["How do usage corrections flow into a finalized invoice?", 1]
+    ]}
+  };
+  const creators = [
+    ["mara","Mara Voss","Trace Journal","MV","observability","tracejournal.example","Distributed tracing"],
+    ["theo","Theo Park","Systems Ledger","TP","observability","systemsledger.example","Telemetry economics"],
+    ["ines","Ines Costa","Metric Fieldnotes","IC","observability","metricfieldnotes.example","OpenTelemetry"],
+    ["noah","Noah Reed","Stack Almanac","NR","observability","stackalmanac.example","Reliability engineering"],
+    ["sana","Sana Malik","Billing Journal","SM","billing","billingjournal.example","Metering architecture"],
+    ["leo","Leo Chen","Meter Notes","LC","billing","meternotes.example","Event ingestion"],
+    ["aya","Aya Noor","Ledger Review","AN","billing","ledgerreview.example","Invoice reconciliation"],
+    ["eli","Eli Ross","API Almanac","ER","billing","apialmanac.example","Billing integrations"]
+  ].map(([id,name,publication,initials,vertical,domain,specialty]) => ({id,name,publication,initials,vertical,domain,specialty}));
+  const getCreator = id => creators.find(c => c.id === id);
+  const articleRows = [
+    ["mara","otel-bench","OpenTelemetry backends under load","A replay of high-cardinality traces compares ingest lag and retention across two tracing backends.",[1,2]],
+    ["mara","tail-sampling","Tail sampling in a bursty workload","A paired burst test examines how sampling policies affect the recovery of rare errors.",[0,1]],
+    ["theo","retention-costs","The cost of keeping a trace","A twelve-week cost model compares indexing, cold retention, and the price of querying archived traces.",[1,2]],
+    ["theo","index-limits","Where trace indexes slow down","A controlled workload tests query latency as trace attributes grow.",[0,2]],
+    ["ines","collector-trials","OpenTelemetry collector field trials","The author replays a collector outage and compares queue recovery and missing spans.",[0,1]],
+    ["ines","query-timing","Timing a messy telemetry query","A mixed-cardinality dataset tests p95 query time at peak ingestion.",[1,2]],
+    ["noah","incident-traces","Tracing an incident across services","A service incident is reconstructed from spans to test context propagation across vendors.",[0,2]],
+    ["noah","sampling-notes","A field guide to sampling policies","The guide compares head and tail sampling with a repeatable trace replay.",[1,2]],
+    ["sana","meter-bench","Usage meters under replay","A replay harness compares ingestion lag and late-event correction across billing APIs.",[1,2]],
+    ["sana","duplicate-events","Duplicate events and invoice totals","A fault-injection test measures how often retries inflate aggregate usage.",[0,1]],
+    ["leo","late-events","When metering events arrive late","A delayed-event trial documents backfill windows, delivery semantics and reconciliation.",[1,2]],
+    ["leo","usage-windows","Boundary tests for usage windows","Synthetic events around month-end test aggregation and invoice cutoffs.",[0,2]],
+    ["aya","hybrid-plans","Comparing hybrid billing models","A worked invoice tests minimum commitments, usage allowances and correction entries.",[0,1]],
+    ["aya","invoice-audit","Audit trails for usage corrections","A correction cycle follows event versions through finalized invoices.",[1,2]],
+    ["eli","migration-guide","Migrating a live metering integration","A fixture migration compares event schemas, backfills and parallel billing runs.",[0,2]],
+    ["eli","invoice-sandbox","Inside three billing sandboxes","The comparison records test-clock support, invoice previews and webhook replay.",[1,2]]
+  ];
+  const articles = articleRows.map(([creatorId,id,title,excerpt,indices])=>{
+    const c = getCreator(creatorId);
+    return {id,creatorId,title,excerpt,url:"https://"+c.domain+"/research/"+id,brands:indices.map(i=>verticals[c.vertical].brands[i])};
+  });
+  function normalizeUrl(raw) {
+    const u = new URL(raw);
+    u.hash="";
+    [...u.searchParams.keys()].filter(k=>/^utm_|^ref$|^gclid$/i.test(k)).forEach(k=>u.searchParams.delete(k));
+    u.searchParams.sort();
+    return u.origin+u.pathname.replace(/\/$/,"")+u.search;
+  }
+  const articleByUrl = new Map(articles.map(a=>[normalizeUrl(a.url),a]));
+  function random(seed){
+    let x=seed|0;
+    x=Math.imul(x^(x>>>16),0x45d9f3b);
+    x=Math.imul(x^(x>>>16),0x45d9f3b);
+    return ((x^(x>>>16))>>>0)/4294967296;
+  }
+  function fixture(v,key){
+    const authors = creators.filter(c=>c.vertical===v);
+    const data=[];
+    for(let week=0; week<13; week++){
+      for(let p=0; p<4; p++){
+        engines.forEach((engine,e)=>{
+          const seed=2348+week*751+p*91+e*17+key*412;
+          const preferred=p===1?[0.39,0.28,0.25,0.08]:p===3?[0.31,0.43,0.16,0.1]:[0.48,0.24,0.18,0.1];
+          let pick=random(seed);
+          let author=preferred.findIndex(weight=>(pick-=weight)<0);
+          if(author<0)author=3;
+          const ids=[author];
+          if(random(seed+27)<0.49) ids.push((author+1+Math.floor(random(seed+28)*3))%4);
+          const urls=ids.map((i,j)=>{
+            const pair=articles.filter(a=>a.creatorId===authors[i].id);
+            const second=random(seed+57+j) < (i===2||i===3?0.42:0.23);
+            return pair[second?1:0].url+"?utm_source="+engine.toLowerCase();
+          });
+          if(random(seed+22)<0.22)urls.push(urls[0].split("?")[0]+"#comparison");
+          const distinct=[...new Set(urls.map(normalizeUrl))].map(url=>articleByUrl.get(url));
+          const supported=[...new Set(distinct.flatMap(a=>a.brands))];
+          const brands=supported.filter((b,i)=>random(seed+79+i*37)<[0.58,0.83,0.60][verticals[v].brands.indexOf(b)]);
+          if(!brands.length && random(seed+30)<0.69)brands.push(supported[0]);
+          const when = new Date(cutoff.getTime()-(week*7+p%3)*dayMs).toISOString().slice(0,10);
+          data.push({id:v+"-"+week+"-"+p+"-"+e,vertical:v,engine,date:when,prompt:verticals[v].prompts[p][0],weight:verticals[v].prompts[p][1],week,brands,articles:distinct,rawLinks:urls});
+        });
+      }
+    }
+    return data;
+  }
+  const observations=[...fixture("observability",0),...fixture("billing",1)];
+  function context(){
+    const saved=window.appState.graph || {};
+    const v=verticals[saved.vertical]?saved.vertical:"observability";
+    const domains=verticals[v].brands;
+    return {vertical:v,brand:saved.brand||domains[0],competitors:Array.isArray(saved.competitors)?saved.competitors:domains.slice(1),days:[30,60,90].includes(Number(saved.days))?Number(saved.days):30,engine:engines.includes(saved.engine)?saved.engine:"all"};
+  }
+  function ctxForCreator(id){
+    const cfg=context();
+    const owner=getCreator(id);
+    if(owner && owner.vertical!==cfg.vertical){
+      const v=verticals[owner.vertical];
+      return {...cfg,vertical:owner.vertical,brand:v.brands[0],competitors:v.brands.slice(1)};
+    }
+    return cfg;
+  }
+  function answers(cfg=context()){
+    return observations.filter(r=>r.vertical===cfg.vertical && (cfg.engine==="all" || cfg.engine===r.engine) && (cutoff-new Date(r.date+"T12:00:00Z"))/dayMs<cfg.days);
+  }
+  function rankings(cfg=context()){
+    const rows=answers(cfg);
+    const possibleWeeks=Math.max(1,new Set(rows.map(r=>r.week)).size);
+    const possibleEngines=Math.max(1,new Set(rows.map(r=>r.engine)).size);
+    const scored=creators.filter(c=>c.vertical===cfg.vertical).map(creator=>{
+      const matches=rows.filter(r=>r.articles.some(a=>a.creatorId===creator.id));
+      const observedEngines=new Set(matches.map(r=>r.engine)).size;
+      const observedWeeks=new Set(matches.map(r=>r.week)).size;
+      const base=matches.reduce((sum,r)=>sum+r.weight,0);
+      const coverage=possibleEngines>1?(observedEngines-1)/(possibleEngines-1):0;
+      const durability=possibleWeeks>1?(observedWeeks-1)/(possibleWeeks-1):0;
+      const score=base*(1+0.15*Math.max(0,coverage))*(1+0.1*Math.max(0,durability));
+      return {creator,mentions:matches.length,score,engines:observedEngines};
+    });
+    const total=scored.reduce((sum,r)=>sum+r.score,0);
+    return scored.map(r=>({...r,share:total?r.score/total*100:0})).sort((a,b)=>b.score-a.score);
+  }
+  function brandName(domain){
+    for(const v of Object.values(verticals)){const i=v.brands.indexOf(domain);if(i!==-1)return v.names[i];}
+    return domain;
+  }
+  function brandStats(domain,cfg){
+    if(!verticals[cfg.vertical].brands.includes(domain))return {hits:null,total:null,share:null};
+    const rows=answers(cfg);
+    const hits=rows.filter(r=>r.brands.includes(domain)).length;
+    return {hits,total:rows.length,share:rows.length?100*hits/rows.length:0};
+  }
+  function offerContext(id){
+    const c=ctxForCreator(id), stats=brandStats(c.brand,c), author=rankings(c).find(r=>r.creator.id===id);
+    return {brand:brandName(c.brand),domain:c.brand,vertical:c.vertical,baselineHits:stats.hits,baselineTotal:stats.total,csov:author?.share||0,sourceUrl:articles.find(a=>a.creatorId===id)?.url};
+  }
+  function panel(id){
+    const c=ctxForCreator(id);
+    if(!verticals[c.vertical].brands.includes(c.brand))return [];
+    return answers(c).map(r=>({id:r.id,prompt:r.prompt,engine:r.engine,date:r.date,recommended:r.brands.includes(c.brand),brandCited:r.articles.some(a=>a.brands.includes(c.brand)),sourceUrls:r.articles.filter(a=>a.brands.includes(c.brand)).map(a=>a.url)}));
+  }
+  function set(key,value){
+    const c=context();
+    if(key==="vertical"){
+      if(!verticals[value])return;
+      const v=verticals[value];Object.assign(c,{vertical:value,brand:v.brands[0],competitors:v.brands.slice(1)});
+    }else if(key==="days" && [30,60,90].includes(Number(value)))c.days=Number(value);
+    else if(key==="engine" && (value==="all" || engines.includes(value)))c.engine=value;
+    else return;
+    window.appState.graph=c;save();window.render();
+  }
+  function coveredRows(a,c){
+    return answers(c).filter(r=>r.articles.some(s=>s.id===a.id));
+  }
+  function comparisonRows(c){
+    return [c.brand,...c.competitors].map(domain=>({domain,...brandStats(domain,c)})).sort((a,b)=>(b.share??-1)-(a.share??-1));
+  }
+  const fmt=n=>Number(n).toFixed(1).replace(/\.0$/,"");
+  const labelDate=value=>new Intl.DateTimeFormat("en",{month:"short",day:"numeric",timeZone:"UTC"}).format(new Date(value+"T12:00:00Z"));
+  const glyph=(path,size=17)=>'<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+path+'</svg>';
+  const searchIcon=glyph('<circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/>');
+  const adjustIcon=glyph('<path d="M4 7h7m5 0h4M4 17h3m5 0h8"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>');
+  function network(rows,cfg){
+    const authors=rankings(cfg);
+    const dots=[
+      [25,70],[76,27],[61,118],[109,157],[114,75],[143,27],[184,100],[207,48],[249,118],[274,35],
+      [306,72],[326,148],[361,94],[384,24],[396,145],[163,163],[205,151],[264,170],[302,14],[340,41]
+    ];
+    const lines=[[0,1],[0,2],[0,4],[1,4],[1,5],[2,4],[2,3],[3,4],[3,15],[4,5],[4,6],[4,7],[5,7],[6,7],[6,15],[6,16],[6,8],[7,8],[7,9],[8,9],[8,10],[8,11],[8,16],[8,17],[9,10],[9,18],[9,19],[10,11],[10,12],[10,19],[11,12],[11,14],[11,17],[12,13],[12,14],[12,19],[13,19],[15,16],[16,17],[18,19]];
+    return '<svg class="cg-network" viewBox="0 0 420 188" role="img" aria-label="Illustrative network of answers and source publications"><defs><radialGradient id="cg-glow"><stop stop-color="#b57a1b" stop-opacity=".34"/><stop offset="1" stop-color="#b57a1b" stop-opacity="0"/></radialGradient><pattern id="cg-grid" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#8895a6" opacity=".30"/></pattern></defs><rect width="420" height="188" fill="url(#cg-grid)"/><ellipse cx="185" cy="94" rx="128" ry="90" fill="url(#cg-glow)"/>'+lines.map((l,i)=>'<path d="M'+dots[l[0]].join(" ")+" L"+dots[l[1]].join(" ")+'" stroke="'+([4,6,8].includes(l[0])&&i%3!==0?"#b98c47":"#617079")+'" opacity="'+(i%3===0?".26":".56")+'" stroke-width="'+(i%5===0?"1.45":".85")+'"/>').join("")+dots.map(([x,y],i)=>{
+      const active=[4,6,8,10].includes(i), radius=i===6?6:active?4.1:i%3===0?2.8:2.15;
+      return (active?'<circle cx="'+x+'" cy="'+y+'" r="'+(radius+5)+'" fill="#cea65e" opacity=".075"/><circle cx="'+x+'" cy="'+y+'" r="'+(radius+5)+'" stroke="#e5b96d" fill="none" opacity=".38" stroke-width=".7"/>':"")+'<circle cx="'+x+'" cy="'+y+'" r="'+radius+'" fill="'+(active?"#f1bc63":"#9caab3")+'"/>';
+    }).join("")+'<g transform="translate(199 102)"><rect width="79" height="18" rx="3" fill="#172028" stroke="#655739" stroke-width=".8"/><text x="6" y="12" fill="#e6c68e" font-family="monospace" font-size="8.4">'+esc(authors[0].creator.publication.toUpperCase())+'</text></g></svg>';
+  }
+  const style = `<style>
+    .cg-page{display:grid;gap:20px;min-width:0}.cg-hero{position:relative;overflow:hidden;isolation:isolate;background:#161d24;color:#f5f6f8;border:1px solid #232c35;border-radius:13px;display:grid;grid-template-columns:minmax(0,1.38fr) minmax(180px,1fr);align-items:stretch}.cg-hero-copy{z-index:1;padding:32px 0 32px 32px;min-width:0}.cg-hero h1{font-size:clamp(2rem,4vw,3.3rem);line-height:1.02;letter-spacing:-.055em;font-weight:620;margin:11px 0 12px;color:#fff}.cg-hero p{max-width:46ch;margin:0 0 19px;color:#c4ccd3;line-height:1.5;font-size:1rem}.cg-kicker{font-size:.73rem;font-weight:650;letter-spacing:.1em;text-transform:uppercase;color:#a26a16}.cg-hero .cg-kicker{color:#f0bc67;display:flex;align-items:center;gap:9px}.cg-hero .cg-kicker:before{content:"";width:21px;height:2px;background:#e4a748}.cg-hero .cg-call{display:inline-flex;align-items:center;gap:8px;background:#efbc68;color:#281f12;border:1px solid #efbc68;line-height:1.25;min-height:38px;border-radius:6px;padding:8px 14px;font:inherit;font-size:.87rem;font-weight:650;cursor:pointer;text-decoration:none}.cg-hero .cg-call:hover{background:#ffcc80}.cg-network{width:100%;height:100%;min-height:156px;opacity:.97;align-self:center;display:block;object-fit:cover}.cg-controls,.cg-kpis,.cg-split{display:grid;gap:14px;min-width:0}.cg-controls{grid-template-columns:auto auto 1fr auto;align-items:center;gap:10px}.cg-control{display:inline-flex;gap:7px;align-items:center;min-width:0}.cg-control select{font:inherit;font-size:.84rem;border:1px solid #dce0e6;border-radius:6px;background-color:white;color:#26313c;padding:8px 28px 8px 10px;max-width:100%;cursor:pointer;min-height:36px}.cg-control label{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}.cg-snapshot{font-family:ui-monospace,monospace;font-size:.73rem;line-height:1.4;color:#596370;text-align:right}.cg-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.cg-card{background:#fff;border:1px solid #dde1e7;border-radius:10px;min-width:0}.cg-kpi{padding:18px 20px}.cg-kpi-label{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#515d68;font-size:.86rem;font-weight:590}.cg-kpi-label svg{color:#8c969f;flex:none}.cg-kpi strong{display:block;margin:10px 0 5px;font-size:clamp(1.65rem,3.1vw,2.3rem);letter-spacing:-.06em;line-height:1.1;font-weight:650;font-variant-numeric:tabular-nums;color:#18212a}.cg-kpi strong small{font-size:.62em;font-weight:500;margin-left:.03em}.cg-caption{font-size:.8rem;color:#5b6671;line-height:1.45}.cg-split{grid-template-columns:minmax(0,1fr) minmax(0,1.13fr)}.cg-block{padding:21px}.cg-block-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}.cg-block-head h2,.cg-block-head h3{margin:0;color:#18212a;letter-spacing:-.04em;font-size:1.17rem;line-height:1.3}.cg-block-head p{margin:4px 0 0;font-size:.82rem;color:#5e6872}.cg-link{background:none;border:0;padding:2px 0;color:#885811;line-height:1.4;font:inherit;font-size:.83rem;font-weight:650;text-decoration:none;cursor:pointer;white-space:nowrap}.cg-link:hover,.cg-title-button:hover{text-decoration:underline}.cg-title-button{background:none;border:0;text-align:left;color:#222b34;cursor:pointer;font:inherit;font-weight:640;padding:0}.cg-bars{display:grid;gap:14px}.cg-bar-line{display:flex;align-items:baseline;gap:6px;justify-content:space-between;margin-bottom:5px;font-size:.86rem}.cg-bar-line .self{font-weight:690}.cg-current{font-size:.71rem;color:#875a16;background:#faf0df;border:1px solid #efd9ae;padding:1px 5px;border-radius:4px;margin-left:5px;font-weight:570}.cg-number{font-variant-numeric:tabular-nums;font-weight:650;color:#26313a}.cg-track{height:7px;background:#eff1f4;border-radius:5px;overflow:hidden}.cg-track i{display:block;height:100%;background:#8493a1;border-radius:5px}.cg-track .gold{background:#ba7b23}.cg-axis{display:flex;justify-content:space-between;color:#71808c;font-size:.72rem;font-family:ui-monospace,monospace;margin-top:7px}.cg-rank{display:grid;grid-template-columns:1.6rem minmax(0,1fr) 3.8rem;align-items:center;gap:9px;padding:10px 0;border-top:1px solid #eceef0}.cg-rank:first-child{padding-top:0;border:0}.cg-rank:last-child{padding-bottom:0}.cg-rank-num{font: .76rem ui-monospace,monospace;color:#77828d}.cg-person strong,.cg-person small{display:block}.cg-person strong{font-size:.9rem}.cg-person small{font-size:.77rem;color:#68737d;font-weight:420}.cg-rank-right{text-align:right;font-size:.88rem}.cg-rank-right .cg-track{height:3px;margin-top:5px}.cg-evidence-table{width:100%;border-collapse:collapse;font-size:.86rem}.cg-evidence-table th{text-align:left;font-weight:580;color:#65707b;font-size:.73rem;padding:6px 8px 9px;border-bottom:1px solid #e4e7eb}.cg-evidence-table th:first-child,.cg-evidence-table td:first-child{padding-left:0}.cg-evidence-table td{padding:12px 8px;border-bottom:1px solid #edf0f3;vertical-align:middle}.cg-evidence-table tr:last-child td{border:0}.cg-evidence-table .cg-title-button{font-size:.87rem}.cg-evidence-table td small{display:block;font-size:.75rem;color:#69747f;font-weight:400;margin-top:3px}.cg-evidence-table td:nth-last-child(1),.cg-evidence-table th:nth-last-child(1){text-align:right;padding-right:0}.cg-scroll{overflow:auto}.cg-evidence-table td.cg-title-col{min-width:180px}.cg-list{display:grid;gap:9px}.cg-list-item{padding:12px 0;border-bottom:1px solid #e6e9ec;display:block}.cg-list-item:last-child{border:0}.cg-list-item h4,.cg-list-item p{margin:5px 0}.cg-detail{display:grid;gap:16px}.cg-detail h3{margin:3px 0 5px;font-size:1rem}.cg-detail p{margin:0;line-height:1.5}.cg-detail small{color:#65717b;line-height:1.4}.cg-detail ul{margin:4px 0 0;padding-left:19px}.cg-detail li{margin-bottom:5px}.cg-dialog-note{border-left:3px solid #c78a30;background:#faf6ef;padding:10px 12px;font-size:.83rem;color:#584b38}.cg-form label{display:grid;gap:5px;color:#34404c;font-size:.85rem;font-weight:600}.cg-form input,.cg-form select,.cg-detail .cg-select{font:inherit;width:100%;min-height:40px;padding:8px 10px;border:1px solid #cbd2d9;border-radius:5px;background:#fff;color:#1c2631;box-sizing:border-box}.cg-form small{font-weight:400}.cg-form-error{color:#a23023;font-size:.87rem}.cg-detail .btn,.cg-page .btn{cursor:pointer}.cg-actions{display:flex;flex-wrap:wrap;gap:8px}.cg-code{overflow-wrap:anywhere;font: .77rem ui-monospace,monospace;color:#5e6974}.cg-answers-page{font-size:.84rem;color:#5b6470}.cg-hero *,.cg-page *,.cg-detail *{box-sizing:border-box}.cg-source-filters{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:5px}.cg-source-filters select{font:inherit;font-size:.83rem;padding:6px 7px;border:1px solid #d5dae0;background:#fff;border-radius:5px;color:#33404c;max-width:100%}
+    @media(max-width:900px){.cg-split{grid-template-columns:1fr 1fr}.cg-block{padding:17px}.cg-kpi{padding:15px}.cg-hero-copy{padding:27px 0 27px 25px}.cg-controls{grid-template-columns:auto auto minmax(0,1fr)}.cg-snapshot{display:none}.cg-control select{padding:8px 22px 8px 8px}}
+    @media(max-width:620px){.cg-page{gap:13px}.cg-hero{grid-template-columns:minmax(0,1fr)}.cg-hero-copy{padding:25px 20px}.cg-hero p{max-width:35ch}.cg-network{position:absolute;right:-70px;top:-22px;width:245px;height:130px;opacity:.23;z-index:-1}.cg-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.cg-kpi{padding:11px 9px}.cg-kpi-label{font-size:.75rem}.cg-kpi-label svg{display:none}.cg-kpi strong{font-size:1.6rem;margin:7px 0}.cg-kpi .cg-caption{font-size:.7rem}.cg-controls{display:flex;flex-wrap:wrap;gap:5px}.cg-control select{font-size:.76rem;padding:6px 17px 6px 5px}.cg-split{grid-template-columns:1fr;gap:13px}.cg-block-head{gap:7px}.cg-block{padding:15px}.cg-evidence-table{min-width:495px}.cg-block-head h2{font-size:1.1rem}}
+  </style>`;
+  const opts=(arr,selected)=>arr.map(([value,label])=>'<option value="'+esc(String(value))+'" '+(String(selected)===String(value)?"selected":"")+'>'+esc(label)+'</option>').join("");
+  function selector(label,key,options,value){
+    return '<div class="cg-control"><label for="cg-'+key+'">'+esc(label)+'</label><select id="cg-'+key+'" aria-label="'+esc(label)+'" onchange="Graph.set(\''+key+'\',this.value)">'+opts(options,value)+'</select></div>';
+  }
+  const kpi=(label,value,note,icon)=>'<div class="cg-card cg-kpi"><div class="cg-kpi-label">'+label+glyph(icon,15)+'</div><strong>'+value+'</strong><div class="cg-caption">'+note+'</div></div>';
+  function page(){
+    const c=context(), rows=answers(c), stats=brandStats(c.brand,c), all=comparisonRows(c), rank=rankings(c);
+    const links=rows.reduce((n,r)=>n+r.articles.length,0), countEngines=new Set(rows.map(r=>r.engine)).size;
+    const own=brandName(c.brand);
+    const lead=all.find(row=>row.domain!==c.brand && row.share!==null);
+    const category=c.vertical==="billing"?"usage-based billing":"observability";
+    let verdict=own+" is outside the measured "+category+" panel. Compare a covered domain to see its citation gap.";
+    if(stats.share!==null){
+      verdict=own+" appears in "+stats.hits+" of "+stats.total+" "+category+" answers.";
+      if(lead){
+        const gap=lead.share-stats.share;
+        if(Math.abs(gap)<0.05)verdict+=" It ties "+brandName(lead.domain)+" on recommendation share.";
+        else verdict+=" It "+(gap>0?"trails ":"leads ")+brandName(lead.domain)+" by "+fmt(Math.abs(gap))+" percentage points.";
+      }
+    }
+    const bars=all.map(r=>{
+      const isBrand=r.domain===c.brand;
+      return '<div><div class="cg-bar-line"><span class="'+(isBrand?"self":"")+'">'+esc(brandName(r.domain))+(isBrand?'<span class="cg-current">You</span>':"")+'</span><span class="cg-number">'+(r.share===null?"Outside panel":fmt(r.share)+"%")+'</span></div><div class="cg-track"><i class="'+(isBrand?"gold":"")+'" style="width:'+(r.share||0)+'%"></i></div></div>';
+    }).join("");
+    const leaders=rank.map((r,i)=>'<div class="cg-rank"><span class="cg-rank-num">'+String(i+1).padStart(2,"0")+'</span><button class="cg-title-button cg-person" onclick="Graph.profile(\''+r.creator.id+'\')"><strong>'+esc(r.creator.name)+'</strong><small>'+esc(r.creator.publication)+'</small></button><div class="cg-rank-right"><b>'+fmt(r.share)+'%</b><div class="cg-track"><i class="gold" style="width:'+r.share+'%"></i></div></div></div>').join("");
+    const selected=sourceSelected(c);
+    return style+'<div class="cg-page"><section class="cg-hero"><div class="cg-hero-copy"><div class="cg-kicker">Citation graph</div><h1>Citation intelligence</h1><p>'+esc(verdict)+'</p><button type="button" class="cg-call" onclick="Graph.diagnostic()">'+adjustIcon+'Run diagnostic</button></div>'+network(rows,c)+'</section><div class="cg-controls">'+selector("Vertical","vertical",Object.entries(verticals).map(([k,v])=>[k,v.name]),c.vertical)+selector("Engine","engine",[["all","All engines"],...engines.map(e=>[e,e])],c.engine)+selector("Measurement window","days",[[30,"Last 30 days"],[60,"Last 60 days"],[90,"Last 90 days"]],c.days)+'<span class="cg-snapshot">Through 03 Dec 2026 · Sample panel</span></div><div class="cg-kpis">'+
+    kpi("Recommendation share",stats.share===null?"—":fmt(stats.share)+"<small>%</small>",stats.share===null?"Domain outside this panel":esc(own)+" in "+stats.hits+" of "+rows.length+" answers",'<path d="M4 19h16M6 15l5-5 4 2 4-7"/>')+
+    kpi("Measured answers",rows.length,"4 prompts · "+countEngines+" "+(countEngines===1?"engine":"engines"),'<path d="M4 4h16v12H8l-4 4z"/><path d="M8 8h8M8 12h5"/>')+
+    kpi("Source citations",links,"Distinct source pages per answer",'<path d="M10 13a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-2 2m2 5a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l2-2"/>')+
+    '</div><div class="cg-split"><section class="cg-card cg-block"><div class="cg-block-head"><div><h2>Brand recommendation share</h2><p>Share of measured answers naming each brand</p></div><button class="cg-link" onClick="Graph.diagnostic()">Edit comparison</button></div><div class="cg-bars">'+bars+'</div><div class="cg-axis"><span>0%</span><span>50%</span><span>100%</span></div></section><section class="cg-card cg-block"><div class="cg-block-head"><div><h2>Top cited creators</h2><p>Ranked by weighted citation share (cSoV)</p></div><button class="cg-link" onclick="Graph.method()">Method</button></div><div>'+leaders+'</div></section></div><section class="cg-card cg-block"><div class="cg-block-head"><div><h2>Source evidence</h2><p>Pages cited in answers that recommend your selected competitors</p></div><button class="cg-link" onclick="Graph.browse()">Explore answers</button></div><div class="cg-source-filters"><span class="cg-caption">Filter by recommended competitor</span><select aria-label="Filter evidence by competitor" onchange="Graph.filterSources(this.value)">'+opts([["all","All competitors"],...c.competitors.map(b=>[b,brandName(b)])],selected)+'</select></div><div class="cg-scroll">'+sourcesTable(c,selected)+'</div></section></div>';
+  }
+  function sourceSelected(c){
+    const id=window.appState.graphEvidence;
+    return c.competitors.includes(id)?id:"all";
+  }
+  function filterSources(v){
+    const c=context();
+    window.appState.graphEvidence=c.competitors.includes(v)?v:"all";
+    save();window.render();
+  }
+  function evidenceMatches(row,article,target){
+    return row.articles.some(s=>s.id===article.id) && target.some(b=>row.brands.includes(b)&&article.brands.includes(b));
+  }
+  function sourcesTable(c,id){
+    const target=id==="all"?c.competitors:[id];
+    const rows=answers(c);
+    const evidence=articles.filter(a=>getCreator(a.creatorId).vertical===c.vertical).map(a=>{
+      const matches=rows.filter(r=>evidenceMatches(r,a,target));
+      return {a,matches,brands:target.filter(b=>matches.some(r=>r.brands.includes(b)&&a.brands.includes(b)))};
+    }).filter(item=>item.matches.length).sort((a,b)=>b.matches.length-a.matches.length);
+    if(!evidence.length)return '<p class="cg-dialog-note">No matched competitor citations in this selection. Choose a measured competitor to inspect source evidence.</p>';
+    return '<table class="cg-evidence-table"><thead><tr><th>Source page</th><th>Recommended brand</th><th>Answers</th></tr></thead><tbody>'+evidence.map(({a,matches,brands})=>'<tr><td class="cg-title-col"><button class="cg-title-button" onclick="Graph.article(\''+a.id+'\')">'+esc(a.title)+'</button><small>'+esc(getCreator(a.creatorId).publication)+'</small></td><td>'+brands.map(b=>esc(brandName(b))).join(", ")+'</td><td class="cg-number">'+matches.length+'</td></tr>').join("")+'</tbody></table>';
+  }
+  function detail(title,html){openModal(title,style+'<div class="cg-detail">'+html+'</div>');}
+  function domain(raw){
+    let s=String(raw).trim();
+    if(!s || /\s/.test(s))throw new Error("Enter a domain such as traceframe.dev.");
+    if(!s.includes("://"))s="https://"+s;
+    let u;
+    try{u=new URL(s);}catch{throw new Error("Enter a valid brand or competitor domain.");}
+    const d=u.hostname.toLowerCase().replace(/^www\./,"").replace(/\.$/,"");
+    if(!/^https?:$/.test(u.protocol)||u.username||u.password||u.port||!/^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(d))throw new Error("Enter a valid web domain for each brand.");
+    return d;
+  }
+  function diagnostic(){
+    const c=context();
+    detail("Run citation gap diagnostic",'<form class="cg-detail cg-form" id="cg-diagnostic" onsubmit="Graph.run(event)"><label>Category<select name="vertical" onchange="Graph.draftVertical(this.form)">'+opts(Object.entries(verticals).map(([k,v])=>[k,v.name]),c.vertical)+'</select></label><label>Your brand domain<input required name="brand" value="'+esc(c.brand)+'" maxlength="255" autocomplete="off" placeholder="traceframe.dev"></label><label>Competitor domains<input required name="competitors" value="'+esc(c.competitors.join(", "))+'" maxlength="1000" placeholder="signalbay.dev, orbitlog.dev"><small>Separate up to four domains with a comma.</small></label><div class="cg-dialog-note" id="cg-coverage">'+coverageNote(c.vertical)+'</div><p id="cg-diag-error" class="cg-form-error" aria-live="polite"></p><div class="cg-actions"><button class="btn primary" type="submit">Run diagnostic</button><button class="btn" type="button" onclick="closeModal()">Cancel</button></div></form>');
+  }
+  function coverageNote(v){
+    return 'This demo checks a fixed sample of AI answers. Measured domains in this category: '+verticals[v].brands.map(esc).join(", ")+'. Other domains are marked outside the panel.';
+  }
+  function draftVertical(form){
+    const v=verticals[form.elements.vertical.value];
+    if(!v)return;
+    form.elements.brand.value=v.brands[0];
+    form.elements.competitors.value=v.brands.slice(1).join(", ");
+    document.getElementById("cg-coverage").textContent=coverageNote(form.elements.vertical.value);
+  }
+  function run(event){
+    event.preventDefault();
+    const f=event.currentTarget;
+    try{
+      const v=f.elements.vertical.value;
+      if(!verticals[v])throw new Error("Choose a measured category.");
+      const brand=domain(f.elements.brand.value);
+      const competitors=[...new Set(f.elements.competitors.value.split(/[,;\n]+/).map(s=>s.trim()).filter(Boolean).map(domain))];
+      if(!competitors.length || competitors.length>4)throw new Error("Enter between one and four competitor domains.");
+      if(competitors.includes(brand))throw new Error("Your brand must differ from each competitor.");
+      window.appState.graph={...context(),vertical:v,brand,competitors};
+      window.appState.graphEvidence="all";
+      save();closeModal();window.render();toast("Diagnostic updated");
+    }catch(e){document.getElementById("cg-diag-error").textContent=e.message;}
+  }
+  function method(){
+    const c=context(), rows=answers(c);
+    detail("How citation share is measured",'<div><span class="cg-kicker">Recommendation share</span><h3>Brand presence in answers</h3><p>Divide answers that recommend the brand by all '+rows.length+' measured answers in the current selection. Each answer can recommend several brands, so the shares can add up to more than 100%.</p></div><div><span class="cg-kicker">Citation share of voice</span><h3>Each creator’s share of weighted source credit</h3><p>Give each creator one credit per answer that cites any of their pages. Multiply each credit by the prompt’s intent weight: 1.50 for shortlist questions, 1.25 for technical comparisons and 1.00 for informational questions.</p></div><div><h3>Cross-engine consistency and durability</h3><p>A creator’s total weighted credit receives up to 15% extra for appearing across the selected engines and up to 10% for appearing across measured weekly runs. Each adjustment scales from the first engine or week to full observed coverage. With a single engine or week, that adjustment is neutral. Divide the resulting score by the total across all creators in the filtered category.</p></div><div><h3>Source normalization</h3><p>Tracking parameters and fragments are stripped before a canonical page is counted. Duplicate references to the same page in one answer count once. The evidence table counts an answer only when the cited page covers a selected competitor that the answer recommends.</p></div><p class="cg-dialog-note">The demo uses fictional publications and deterministic sample answers through 3 December 2026. The weights are an implementation choice for testing the PRD.</p>');
+  }
+  function profile(id){
+    const c=getCreator(id);if(!c)return;
+    const cfg=ctxForCreator(id), row=rankings(cfg).find(r=>r.creator.id===id);
+    const all=answers(cfg), list=articles.filter(a=>a.creatorId===id);
+    detail(c.name,'<div><span class="cg-kicker">Creator profile</span><h3>'+esc(c.publication)+'</h3><p>'+esc(c.specialty)+' · '+esc(verticals[c.vertical].name)+'</p><small>'+esc(c.domain)+'</small></div><div class="cg-dialog-note"><b>'+fmt(row.share)+'% creator cSoV</b> · Referenced in '+row.mentions+' of '+all.length+' answers across '+row.engines+' '+(row.engines===1?'engine':'engines')+'. The current window is '+cfg.days+' days.</div><div><h3>Matched source pages</h3>'+list.map(a=>'<div class="cg-list-item"><button class="cg-title-button" onclick="Graph.article(\''+a.id+'\')">'+esc(a.title)+'</button><p class="cg-caption">'+coveredRows(a,cfg).length+' answers · '+esc(a.excerpt)+'</p></div>').join("")+'</div><div class="cg-actions"><button class="btn primary" onclick="Graph.offer(\''+c.id+'\')">Make an offer</button><button class="btn" onclick="Graph.browse(0,\'\',\''+id+'\')">Inspect answers</button></div>');
+  }
+  function offer(id){
+    closeModal();Market.start(id);
+  }
+  function article(id){
+    const a=articles.find(x=>x.id===id);
+    if(!a)return;
+    const c=getCreator(a.creatorId), cfg=ctxForCreator(c.id);
+    const matches=coveredRows(a,cfg);
+    const engineCount=new Set(matches.map(r=>r.engine)).size;
+    detail(a.title,'<div><span class="cg-kicker">Source page</span><h3>'+esc(c.publication)+'</h3><button class="cg-link" onclick="Graph.profile(\''+c.id+'\')">'+esc(c.name)+'</button><div class="cg-code">'+esc(a.url)+'</div></div><p>'+esc(a.excerpt)+'</p><div><h3>What this page covers</h3><p>'+a.brands.map(b=>esc(brandName(b))).join(" and ")+'</p></div><div class="cg-dialog-note">Cited in <b>'+matches.length+' of '+answers(cfg).length+'</b> measured answers across '+engineCount+' engines during this '+cfg.days+'-day window. This is a fixture publication.</div><div><h3>Most recent citations</h3>'+matches.slice(0,4).map(answerLink).join("")+(matches.length?"":'<p class="muted">No matching answers in this selection.</p>')+'</div><div class="cg-actions"><button class="btn primary" onclick="Graph.offer(\''+c.id+'\')">Make an offer</button><button class="btn" onclick="Graph.browse(0,\'\',\''+c.id+'\',\''+a.id+'\')">View all matching answers</button></div>');
+  }
+  function answerLink(r){
+    return '<div class="cg-list-item"><small>'+esc(r.engine)+' · '+labelDate(r.date)+'</small><br><button class="cg-title-button" onclick="Graph.answer(\''+r.id+'\')">'+esc(r.prompt)+'</button></div>';
+  }
+  let lastBrowse=null;
+  function browse(index=0,promptId="",creatorId="",articleId=""){
+    const cfg=creatorId?ctxForCreator(creatorId):context();
+    if(creatorId&&!getCreator(creatorId))return;
+    const cat=verticals[cfg.vertical];
+    const all=answers(cfg).filter(r=>(!creatorId || r.articles.some(a=>a.creatorId===creatorId)) && (!articleId || r.articles.some(a=>a.id===articleId)));
+    const list=all.filter(r=>promptId==="" || r.prompt===cat.prompts[Number(promptId)]?.[0]).sort((a,b)=>b.date.localeCompare(a.date)||a.engine.localeCompare(b.engine));
+    const pageSize=6,totalPages=Math.max(1,Math.ceil(list.length/pageSize));
+    index=Math.max(0,Math.min(Math.floor(index)||0,totalPages-1));
+    const call=(n)=>"Graph.browse("+n+",'"+promptId+"','"+creatorId+"','"+articleId+"')";
+    lastBrowse={index,promptId,creatorId,articleId};
+    detail("Answer evidence",'<div><span class="cg-kicker">'+esc(cat.name)+'</span><p>'+cfg.days+' days · '+esc(cfg.engine==="all"?"All engines":cfg.engine)+(creatorId?" · "+esc(getCreator(creatorId).publication):"")+'</p></div><label class="cg-caption">Prompt<select aria-label="Filter answers by prompt" class="cg-select" onchange="Graph.browse(0,this.value,\''+creatorId+'\',\''+articleId+'\')">'+opts([["","All prompts"],...cat.prompts.map(([s],i)=>[String(i),s])],promptId)+'</select></label><div>'+list.slice(index*pageSize,(index+1)*pageSize).map(answerLink).join("")+(list.length?"":'<p>No matching answers in this selection.</p>')+'</div><div class="cg-actions"><button class="btn" '+(index?"":"disabled")+' onclick="'+call(index-1)+'">Previous</button><button class="btn" '+(index+1<totalPages?"":"disabled")+' onclick="'+call(index+1)+'">Next</button></div><div class="cg-answers-page">'+list.length+' measured answers · Page '+(index+1)+' of '+totalPages+'</div>');
+  }
+  function returnBrowse(){
+    if(!lastBrowse){browse();return;}
+    const b=lastBrowse;browse(b.index,b.promptId,b.creatorId,b.articleId);
+  }
+  function answer(id){
+    const r=observations.find(x=>x.id===id);if(!r)return;
+    const description=r.brands.length?"The sample answer shortlists "+r.brands.map(b=>brandName(b)).join(" and ")+".":"The sample answer discusses evaluation criteria without recommending a measured brand.";
+    detail("Measured answer",'<div><span class="cg-kicker">'+esc(r.engine)+' · '+labelDate(r.date)+'</span><h3>'+esc(r.prompt)+'</h3></div><div class="cg-dialog-note">'+esc(description)+'</div><div><h3>Answer sources</h3>'+r.articles.map(a=>'<div class="cg-list-item"><button class="cg-title-button" onclick="Graph.article(\''+a.id+'\')">'+esc(a.title)+'</button><div class="cg-code">'+esc(a.url)+'</div><p class="cg-caption">'+esc(a.excerpt)+'</p></div>').join("")+'</div><small>'+r.rawLinks.length+' raw reference'+(r.rawLinks.length===1?"":"s")+' resolved to '+r.articles.length+' canonical source '+(r.articles.length===1?"page":"pages")+'. Prompt weight '+r.weight.toFixed(2)+'.</small><div class="cg-actions"><button class="btn" onclick="Graph.returnBrowse()">Browse answers</button></div>');
+  }
+  window.Graph={render:page,creators,articles,engines,verticals,getCreator,context,answers,rankings,brandName,brandStats,offerContext,panel,normalizeUrl,set,diagnostic,method,profile,article,browse,answer,returnBrowse,filterSources,draftVertical,run,offer};
+})();
+
+</script>
+<script>
+/* Local, two-sided sponsorship demo. A campaign freezes its diagnostic cohort at funding. */
+(() => {
+  "use strict";
+
+  const SKUS = {
+    benchmark: {name: "Vendor benchmark addition", brief: "Compare the sponsor with two alternatives on one reproducible workload. Publish the methodology, configuration and results.", base: 900},
+    teardown: {name: "Deep-dive technical teardown", brief: "Evaluate the sponsor’s implementation on a documented workload. Publish the test harness, trade-offs and failure cases.", base: 1500},
+    refresh: {name: "Living guide refresh", brief: "Retest a dated comparison with current product versions. Publish the changed findings and an updated comparison table.", base: 650}
+  };
+  const STATUS = {funded:"Awaiting creator", accepted:"In production", published:"Published", declined:"Declined", withdrawn:"Withdrawn"};
+  const CUT = 0.12;
+  const DAYS = [7, 30, 60];
+  const money = n => new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:2, minimumFractionDigits:0}).format(n);
+  const pct = (n,d) => d ? (100*n/d).toFixed(1)+"%" : "—";
+  const text = value => window.esc(String(value ?? ""));
+  const id = () => "s"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const safeUrl = value => {try {const u=new URL(value); return u.protocol==="https:" && !u.username && !u.password ? u : null;} catch {return null;}};
+  const who = key => Graph.getCreator(key) || Graph.creators.find(c=>c.id===key);
+  const skuOf = offer => SKUS[offer.sku];
+  const stage = s => '<span class="mk-status mk-'+s+'"><i></i>'+STATUS[s]+'</span>';
+  const objectNumber = v => typeof v==="number" && Number.isFinite(v);
+  const dollars = offer => Math.round(offer.amount*CUT*100)/100;
+  const ledger = (o,title,detail) => o.events.push({title,detail,time:new Date().toISOString()});
+  const stamp = date => new Date(date).toLocaleDateString("en-US",{month:"short",day:"numeric"});
+  const dayDate = (start,days) => stamp(new Date(new Date(start).getTime()+days*86400000));
+  const formOf = ev => {ev.preventDefault();return ev.currentTarget;};
+  const error = (form,msg) => {let e=form.querySelector(".mk-error"); if(e){e.textContent=msg;e.hidden=false;e.focus();}return false;};
+  const errorBox = '<p class="mk-error" role="alert" tabindex="-1" hidden></p>';
+  const field = (label,field) => '<label class="mk-field"><span>'+label+'</span>'+field+'</label>';
+  const btn = (label,action,primary=false) => '<button type="button" class="btn'+(primary?' primary':'')+'" onclick="'+action+'">'+label+'</button>';
+  const selectOpts = (choices,current) => choices.map(([v,label])=>'<option value="'+text(v)+'" '+(v===current?'selected':'')+'>'+text(label)+'</option>').join("");
+  const hash = s => {let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;};
+  const css=document.createElement("style");
+  css.textContent=`
+  .mk-page {display:grid;gap:30px;color:var(--ink,#17212a)}
+  .mk-heading,.mk-detail-head,.mk-person-top,.mk-actions,.mk-selector,.mk-offer,.mk-rate {display:flex;align-items:center;gap:12px}
+  .mk-heading,.mk-detail-head,.mk-rate {justify-content:space-between}
+  .mk-heading h1 {font:500 clamp(2.4rem,5vw,4.4rem)/1.02 Georgia,serif;letter-spacing:-.052em;margin:6px 0 12px}
+  .mk-heading p,.mk-detail p,.mk-form p {margin:0;line-height:1.55}
+  .mk-heading .muted {max-width:600px}
+  .mk-toggle {display:inline-flex;padding:4px;border:1px solid #ccd2d9;border-radius:9px;flex-shrink:0;background:white}
+  .mk-toggle button {font-family:inherit;font-weight:600;font-size:.87rem;border:0;cursor:pointer;color:#43505a;background:transparent;border-radius:6px;padding:9px 13px;white-space:nowrap}
+  .mk-toggle button[aria-pressed=true] {background:#202830;color:#fff}
+  .mk-tag {display:inline-flex;align-items:center;font-size:.78rem;line-height:1.25;font-weight:600;background:#f0f2f4;color:#44515d;border:1px solid #dce0e5;border-radius:5px;padding:4px 7px;white-space:nowrap}
+  .mk-selector {align-items:end;flex-wrap:wrap}
+  .mk-selector label,.mk-field {display:grid;gap:7px;font-size:.89rem;font-weight:650;color:#34404b;min-width:0}
+  .mk-selector select,.mk-field input,.mk-field select,.mk-field textarea {font:inherit;font-weight:400;line-height:1.5;color:#19242e;background:#fff;border:1px solid #c5ccd3;border-radius:7px;padding:9px 11px;width:100%;min-width:0;box-sizing:border-box}
+  .mk-field textarea {resize:vertical}
+  .mk-metrics {display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid #cfd5db;padding:20px 0;gap:10px}
+  .mk-metrics>div {padding-left:24px;border-left:1px solid #d3d9df}
+  .mk-metrics>div:first-child {border-left:0;padding-left:0}
+  .mk-metrics small,.mk-escrow small,.mk-rate small,.mk-offer small,.mk-person small,.mk-person-top small {display:block;font-size:.82rem;color:#5b6873;line-height:1.45}
+  .mk-metrics strong {display:block;font-size:clamp(1.55rem,3vw,2.2rem);font-variant-numeric:tabular-nums;font-weight:550;letter-spacing:-.055em;line-height:1.2;margin-top:7px}
+  .mk-card {padding:22px 24px}
+  .mk-page .section-head {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+  .mk-page .section-head h2 {margin:0;font:500 1.65rem/1.2 Georgia,serif;letter-spacing:-.035em}
+  .mk-page .eyebrow {margin:0 0 5px}
+  .mk-offers {display:grid}
+  .mk-offer {width:100%;background:transparent;border:0;border-top:1px solid #e0e4e8;text-align:left;font-family:inherit;padding:18px 0;cursor:pointer;color:inherit}
+  .mk-offer:hover {background:#f6f7fa}
+  .mk-offer-name {display:grid;gap:4px;flex:1;min-width:0}
+  .mk-offer-name strong {font-size:1rem}
+  .mk-price {min-width:70px;text-align:right;font-variant-numeric:tabular-nums}
+  .mk-status {display:inline-flex;align-items:center;gap:6px;width:max-content;font:600 .78rem/1.2 sans-serif;color:#654713;border:1px solid #ead6b5;border-radius:20px;padding:5px 8px;background:#fff6e5;white-space:nowrap}
+  .mk-status i {width:6px;height:6px;background:currentColor;border-radius:50%}
+  .mk-status.mk-accepted,.mk-status.mk-published {color:#24323f;background:#e9edf1;border-color:#d6dde2}
+  .mk-status.mk-declined,.mk-status.mk-withdrawn {color:#626b74;background:#f5f6f7;border-color:#dce0e3}
+  .mk-empty,.mk-footnote,.mk-note,.mk-measure>small {color:#5b6873;font-size:.86rem;line-height:1.5}
+  .mk-footnote {margin:0}
+  .mk-people {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .mk-person {display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;row-gap:12px;padding:17px 18px;border-radius:10px;background:white;border:1px solid #d5dbe1}
+  .mk-person .btn {justify-self:start}
+  .mk-avatar {display:inline-grid;place-items:center;flex:0 0 38px;height:38px;width:38px;color:#80500d;background:#fbf1dd;border:1px solid #ead9b8;border-radius:50%;font-family:Georgia,serif;font-size:1rem}
+  .mk-person-top {min-width:0}
+  .mk-person-top strong {color:#1c2833;display:block}
+  .mk-person-share {text-align:right}
+  .mk-person-share b {font-size:1.15rem;letter-spacing:-.025em}
+  .mk-person-share span {display:block;font-size:.75rem;color:#5b6873}
+  .mk-form,.mk-detail {display:grid;gap:18px;text-align:left}
+  .mk-form>.btn {justify-self:start}
+  .mk-detail-head {gap:8px;flex-wrap:wrap}
+  .mk-detail-head p {font-weight:650}
+  .mk-detail-head p span {color:#956119;padding-inline:4px}
+  .mk-escrow {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;border-block:1px solid #d7dce2;padding:15px 0}
+  .mk-escrow b {display:block;margin-top:5px;font-size:1.15rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .mk-form h3,.mk-detail h3 {margin:0 0 6px;color:#1a2630;font-size:1rem}
+  .mk-context,.mk-rate,.mk-measure {background:#f6f7fa;border:1px solid #dbe0e5;border-radius:8px;padding:14px}
+  .mk-context p,.mk-rate p,.mk-history,.mk-measure p,.mk-pub p {font-size:.9rem;line-height:1.55}
+  .mk-context code {display:block;margin:6px 0 0;font-size:1rem;color:#71480e;user-select:all}
+  .mk-rate {align-items:start;flex-wrap:wrap}
+  .mk-rate strong {display:block;margin-top:3px}
+  .mk-rate details {max-width:100%;font-size:.83rem}
+  .mk-rate summary,.mk-history summary {cursor:pointer;font-weight:600}
+  .mk-rate details[open] {flex-basis:100%}
+  .mk-check {display:flex;align-items:start;gap:9px;font-size:.9rem;line-height:1.45;color:#34404b}
+  .mk-check input {flex:none;width:16px;height:16px;margin:2px 0 0;accent-color:#a86712}
+  .mk-error {color:#893b1e;font-size:.86rem;font-weight:600}
+  .mk-actions {flex-wrap:wrap}
+  .mk-history {border-top:1px solid #dce1e7;padding-top:12px;min-width:0}
+  .mk-history ol {padding-left:21px;margin:12px 0 0}
+  .mk-history li {margin:8px 0}
+  .mk-history li span,.mk-history li small {display:block}
+  .mk-history li small,.mk-evidence small {color:#5b6873}
+  .mk-pub {display:grid;gap:8px;overflow-wrap:anywhere;margin-top:12px}
+  .mk-pub blockquote {padding-left:12px;border-left:2px solid #b7751a;margin:0;color:#47545f}
+  .mk-scroll {overflow:auto;margin:12px 0}
+  .mk-measure table {border-collapse:collapse;width:100%;font-size:.81rem;text-align:left;line-height:1.45}
+  .mk-measure td,.mk-measure th {padding:8px 7px;border-bottom:1px solid #dce1e6}
+  .mk-measure td:first-child,.mk-measure th:first-child {padding-left:0}
+  .mk-pending,.mk-measure thead {color:#5c6a74}
+  .mk-measure .mk-actions {margin-top:13px}
+  .mk-measure .eyebrow {margin:0 0 4px}
+  .mk-evidence {display:grid;gap:9px}
+  .mk-evidence article {display:grid;gap:3px;padding:9px 0;border-bottom:1px solid #dce1e5;font-size:.89rem}
+  @media(max-width:760px){.mk-heading{align-items:start;flex-direction:column}.mk-people{grid-template-columns:1fr}.mk-selector label{width:100%}}
+  @media(max-width:520px){.mk-page{gap:22px}.mk-offer{display:grid;grid-template-columns:1fr auto}.mk-offer-name{grid-column:1/-1}.mk-card{padding:16px}.mk-metrics>div{padding-left:10px}.mk-escrow{gap:5px}.mk-escrow small{font-size:.75rem}.mk-toggle button{min-height:42px}.mk-person{padding:14px}}
+  `;
+  document.head.appendChild(css);
+
+  function context(cid) {
+    const current=Graph.context(), creator=who(cid);
+    const c=Graph.offerContext(cid);
+    const rows=creator.vertical===current.vertical && typeof Graph.panel==="function" ? Graph.panel(cid) : [];
+    const measured=objectNumber(c.baselineHits) && c.baselineTotal>0;
+    return {brand:c.domain || c.brand || current.brand,vertical:creator.vertical,competitors:[...(current.competitors || [])],
+      days:current.days,engine:current.engine,csov:Number(c.csov)||0,
+      mentions:Graph.rankings().find(x=>x.creator.id===cid)?.mentions || 0,
+      baselineHits:measured?c.baselineHits:null,baselineTotal:measured?c.baselineTotal:null,
+      cohort:measured?rows.map(r=>({id:String(r.id),prompt:String(r.prompt),engine:String(r.engine),
+        recommended:!!r.recommended,brandCited:typeof r.brandCited==="boolean"?r.brandCited:null,
+        framing:typeof r.framing==="string"?r.framing:null,sourceUrls:Array.isArray(r.sourceUrls)?r.sourceUrls.map(String):[]})):[]};
+  }
+  function price(key,ctx) {
+    const vertical=ctx.vertical==="billing"?1.15:1;
+    const authority=1+Math.min(ctx.csov,100)/100;
+    const target=Math.round(SKUS[key].base*vertical*authority/25)*25;
+    return {base:SKUS[key].base,vertical,target,lo:Math.round(target*.85/25)*25,hi:Math.round(target*1.15/25)*25};
+  }
+  function createOffer(cid,sku,amount,brief,ctx,example=false) {
+    const offer={id:id(),creator:cid,sku,amount,brief,ctx,status:"funded",created:new Date().toISOString(),events:[],probes:[],example};
+    ledger(offer,"Escrow funded",money(amount)+" reserved in demo funds. An invitation was added to the creator inbox.");
+    return offer;
+  }
+  function data() {
+    if (!appState.market) {
+      const active=Graph.creators.find(c=>c.vertical===Graph.context().vertical) || Graph.creators[0];
+      const ctx=context(active.id);
+      appState.market={role:"brand",creator:active.id,claims:{},offers:[createOffer(active.id,"refresh",price("refresh",ctx).target,SKUS.refresh.brief,ctx,true)]};
+      save();
+    }
+    return appState.market;
+  }
+  const lookup = n => data().offers.find(o=>o.id===n);
+  function persist(message,n) {
+    save(); closeModal(); render();
+    if(n) detail(n);
+    if(message) toast(message);
+  }
+  function canAct(o,role,status) {
+    const s=data();return !!o && s.role===role && o.status===status && (role!=="creator" || s.creator===o.creator);
+  }
+  function avatar(c) {return '<span class="mk-avatar" aria-hidden="true">'+text(c.initials || c.name[0])+'</span>';}
+  function role(next,cid) {
+    const s=data();s.role=next==="creator"?"creator":"brand";
+    if(cid && who(cid)) s.creator=cid;
+    persist();
+  }
+  function inbox(n) {
+    const o=lookup(n);if(!o)return;
+    const s=data();s.creator=o.creator;s.role="creator";persist("",n);
+  }
+  function financials(list) {
+    return {held:list.filter(o=>["funded","accepted"].includes(o.status)).reduce((v,o)=>v+o.amount,0),
+      released:list.filter(o=>o.status==="published").reduce((v,o)=>v+o.amount,0),active:list.filter(o=>o.status==="accepted").length};
+  }
+  function metrics(items) {
+    return '<div class="mk-metrics">'+items.map(([t,v])=>'<div><small>'+t+'</small><strong>'+v+'</strong></div>').join("")+'</div>';
+  }
+  function renderDesk(){
+    const s=data();const creator=s.role==="creator";const profile=who(s.creator);
+    const offers=creator?s.offers.filter(o=>o.creator===s.creator):s.offers;
+    const totals=financials(offers);
+    const rows=offers.map(o=>{const c=who(o.creator);return '<button class="mk-offer" onclick="Market.detail(\''+o.id+'\')"><span class="mk-offer-name"><strong>'+text(skuOf(o).name)+'</strong><small>'+text(o.ctx.brand)+' · '+text(c.publication)+(o.example?' · Sample offer':'')+'</small></span>'+stage(o.status)+'<b class="mk-price">'+money(o.amount)+'</b></button>';}).join("");
+    const people=Graph.rankings().slice(0,4);
+    return '<div class="mk-page"><div class="mk-heading"><div><p class="eyebrow">Sponsorship marketplace</p><h1>'+(creator?'Creator inbox':'Commission desk')+'</h1><p class="muted">'+(creator?'Claim your publication, review funded offers and deliver independent work.':'Commission independent tests from the publications behind AI recommendations.')+'</p></div><div class="mk-toggle" aria-label="Demo role"><button aria-pressed="'+(!creator)+'" onclick="Market.role(\'brand\')">Brand desk</button><button aria-pressed="'+creator+'" onclick="Market.role(\'creator\')">Creator inbox</button></div></div>'+
+      (creator?'<div class="mk-selector"><label>View as creator <select onchange="Market.role(\'creator\',this.value)">'+selectOpts(Graph.creators.map(c=>[c.id,c.name+" · "+c.publication]),s.creator)+'</select></label><span class="mk-tag">'+(s.claims[profile.id]?'Demo domain verified':'Unclaimed publication')+'</span></div>':'')+
+      metrics(creator?[["Offers received",offers.length],["Awaiting response",offers.filter(o=>o.status==="funded").length],["Creator earnings",money(offers.filter(o=>o.status==="published").reduce((v,o)=>v+o.amount-dollars(o),0))]]:[["In escrow",money(totals.held)],["In production",totals.active],["Published value",money(totals.released)]])+
+      '<section class="card mk-card"><div class="section-head"><h2>'+(creator?'Offers for '+text(profile.name):'Commissions')+'</h2><span class="mk-tag">'+offers.length+' '+(offers.length===1?'offer':'offers')+'</span></div>'+(rows?'<div class="mk-offers">'+rows+'</div>':'<div class="mk-empty">No offers for this publication yet. Select another creator or fund an offer from the brand desk.</div>')+'</section>'+
+      (!creator?'<section><div class="section-head"><div><p class="eyebrow">From your diagnostic</p><h2>Commission a creator</h2></div><button class="btn" onclick="go(\'overview\')">View evidence</button></div><div class="mk-people">'+people.map(({creator:c,share})=>'<article class="mk-person"><div class="mk-person-top">'+avatar(c)+'<div><strong>'+text(c.name)+'</strong><small>'+text(c.publication)+'</small></div></div><div class="mk-person-share"><b>'+Number(share).toFixed(1)+'%</b><span>creator cSoV</span></div>'+btn("Create offer","Market.start(\'"+c.id+"\')")+'</article>').join("")+'</div></section>':'')+
+      '<p class="mk-footnote">Demo workspace · Offers, publisher checks and payments are simulated in this browser.</p></div>';
+  }
+  function pricingText(ctx,key) {
+    const p=price(key,ctx);
+    return '<div class="mk-rate"><div><small>Illustrative commissioning range</small><strong>'+money(p.lo)+' – '+money(p.hi)+'</strong></div><details><summary>How pricing works</summary><p>'+money(p.base)+' base fee × '+p.vertical.toFixed(2)+' vertical factor × (1 + '+(ctx.csov/100).toFixed(3)+' creator cSoV). Range is ±15% around a rounded midpoint. These assumptions are for this demo.</p></details></div>';
+  }
+  function start(cid) {
+    const creator=who(cid);if(!creator)return;
+    go("market");const s=data();s.role="brand";save();render();
+    const ctx=context(cid);
+    openModal("Create a sponsorship offer",'<form class="mk-form" onsubmit="Market.fund(event,\''+cid+'\')"><div class="mk-person-top">'+avatar(creator)+'<div><strong>'+text(creator.name)+'</strong><small>'+text(creator.publication)+' · '+text(ctx.brand)+'</small></div></div>'+
+      field("Deliverable",'<select name="sku" onchange="Market.reprice(this.form,\''+cid+'\')">'+selectOpts(Object.entries(SKUS).map(([k,v])=>[k,v.name]),"benchmark")+'</select>')+
+      '<div class="mk-rates">'+pricingText(ctx,"benchmark")+'</div>'+field("Offer amount (USD)",'<input name="amount" type="number" required min="1" max="1000000" step="0.01" value="'+price("benchmark",ctx).target+'">')+
+      field("Evaluation brief",'<textarea name="brief" required minlength="20" maxlength="1500" rows="3">'+text(SKUS.benchmark.brief)+'</textarea>')+
+      '<label class="mk-check"><input type="checkbox" required name="integrity"><span>I am funding a disclosed, independent evaluation. The creator controls the findings.</span></label>'+
+      '<p class="mk-note">The full amount is held in demo escrow. On publication the creator receives 88% and the marketplace receives 12%. Declined or withdrawn offers are refunded.</p>'+errorBox+'<button class="btn primary" type="submit">Fund demo offer</button></form>');
+  }
+  function reprice(form,cid){
+    const key=form.elements.sku.value;if(!SKUS[key])return;
+    const ctx=context(cid);form.querySelector(".mk-rates").innerHTML=pricingText(ctx,key);
+    form.elements.amount.value=price(key,ctx).target;
+    if(Object.values(SKUS).some(x=>x.brief===form.elements.brief.value)) form.elements.brief.value=SKUS[key].brief;
+  }
+  function fund(ev,cid) {
+    const f=formOf(ev),s=data(),sku=f.elements.sku.value,amount=Math.round(Number(f.elements.amount.value)*100)/100,brief=f.elements.brief.value.trim();
+    if(!who(cid)||s.role!=="brand"||!SKUS[sku]||!Number.isFinite(amount)||amount<1||amount>1000000||brief.length<20||!f.elements.integrity.checked) return error(f,"Enter a complete evaluation brief, a valid amount and accept the editorial terms.");
+    const clauses=brief.split(/[.!?;\n]/).filter(s=>!/(?:never|cannot|must not|should not|do not|without|no guarantee)\b/i.test(s));
+    if(clauses.some(s=>/\b(?:guarantee(?:d)?|require(?:d)?|promise(?:d)?|buy)\s+(?:(?:a|the|our|an)\s+)?(?:positive (?:review|verdict|coverage)|first[- ]place|top ranking|best[- ]in[- ]class (?:label|rating)|#1|number[- ]one ranking|five[- ]star review)/i.test(s)))
+      return error(f,"Remove the required verdict or ranking. The funded brief must leave the conclusion to the creator.");
+    const o=createOffer(cid,sku,amount,brief,context(cid));s.offers.unshift(o);persist("Offer funded. The invitation is in the creator inbox.",o.id);
+  }
+  function escrowSummary(o) {
+    const released=o.status==="published",refunded=["declined","withdrawn"].includes(o.status);
+    return '<div class="mk-escrow"><div><small>Commission</small><b>'+money(o.amount)+'</b></div><div><small>'+(released?'Creator payout':refunded?'Refunded':'Held in escrow')+'</small><b>'+money(released?o.amount-dollars(o):o.amount)+'</b></div><div><small>Marketplace fee'+(released?'':' at publication')+'</small><b>'+money(refunded?0:dollars(o))+'</b></div></div>';
+  }
+  function actions(o) {
+    const s=data(),cid=o.creator;
+    if(o.status==="funded"){
+      if(s.role==="brand")return btn("Open creator invitation","Market.inbox(\'"+o.id+"\')",true)+btn("Withdraw offer","Market.confirmEnd(\'"+o.id+"\',\'withdrawn\')");
+      if(!s.claims[cid])return btn("Claim publication","Market.claim(\'"+o.id+"\')",true);
+      return btn("Accept commission","Market.accept(\'"+o.id+"\')",true)+btn("Decline offer","Market.confirmEnd(\'"+o.id+"\',\'declined\')");
+    }
+    if(o.status==="accepted")return s.role==="creator"?btn("Submit publication","Market.publishForm(\'"+o.id+"\')",true):btn("Open creator workspace","Market.inbox(\'"+o.id+"\')",true);
+    return "";
+  }
+  function detail(n) {
+    const o=lookup(n); if(!o)return;
+    if(data().role==="creator" && data().creator!==o.creator)return;
+    const c=who(o.creator),ctx=o.ctx,act=actions(o);
+    openModal(skuOf(o).name,'<div class="mk-detail"><div class="mk-detail-head"><p>'+text(ctx.brand)+' <span>×</span> '+text(c.publication)+'</p>'+stage(o.status)+'</div>'+
+      escrowSummary(o)+'<div><h3>Commission brief</h3><p>'+text(o.brief)+'</p></div>'+
+      '<div class="mk-context"><h3>Evidence at funding</h3><p><b>'+text(c.name)+'</b> · '+Number(ctx.csov).toFixed(1)+'% weighted creator cSoV · '+ctx.mentions+' creator citation appearances.</p><p>'+text(ctx.vertical)+' · '+text(ctx.days)+' days · '+text(ctx.engine==='all'?'All engines':ctx.engine)+' · '+(ctx.baselineTotal?ctx.baselineHits+'/'+ctx.baselineTotal+' answers recommended '+text(ctx.brand):'No measured baseline for this brand')+'.</p>'+(ctx.competitors.length?'<p>Compared with '+ctx.competitors.map(text).join(', ')+'.</p>':'')+'</div>'+
+      (o.status==="accepted"?'<p class="mk-note">Escrow is held until the creator submits the published page, reproducible evidence and sponsorship disclosure.</p>':'')+
+      (o.delivery?delivery(o):'')+(o.status==="published"?measurement(o):'')+
+      (act?'<div class="mk-actions">'+act+'</div>':'')+
+      '<details class="mk-history"><summary>Commission ledger · '+o.events.length+' events</summary><ol>'+o.events.map(e=>'<li><strong>'+text(e.title)+'</strong><span>'+text(e.detail)+'</span><small>'+stamp(e.time)+'</small></li>').join("")+'</ol></details></div>');
+  }
+  function challenge(c) {return "cg-demo-"+c.id;}
+  function claim(n) {
+    const o=lookup(n);if(!canAct(o,"creator","funded"))return;const c=who(o.creator);
+    openModal("Claim "+c.publication,'<form class="mk-form" onsubmit="Market.verify(event,\''+n+'\')"><p>Prove control of <b>'+text(c.domain)+'</b> using this demo DNS TXT record.</p><div class="mk-context"><small>TXT response for this local challenge</small><code>'+text(challenge(c))+'</code></div>'+
+      field("TXT record value",'<input name="response" required autocomplete="off" placeholder="Paste the demo TXT response">')+
+      '<label class="mk-check"><input required type="checkbox" name="owner"><span>I am acting as the publication owner in this demo.</span></label><p class="mk-note">This checks the sample response locally. No DNS lookup or email is sent.</p>'+errorBox+'<div class="mk-actions"><button class="btn primary">Verify demo domain</button>'+btn("Back to offer","Market.detail(\'"+n+"\')")+'</div></form>');
+  }
+  function verify(ev,n) {
+    const f=formOf(ev),o=lookup(n);if(!canAct(o,"creator","funded"))return;
+    const c=who(o.creator);if(f.elements.response.value.trim()!==challenge(c)||!f.elements.owner.checked)return error(f,"Enter the displayed TXT response and confirm the demo owner role.");
+    data().claims[c.id]={domain:c.domain,at:new Date().toISOString()};ledger(o,"Publication claimed",c.domain+" passed the local TXT simulation.");persist("Demo domain verified.",n);
+  }
+  function accept(n) {
+    const o=lookup(n);if(!canAct(o,"creator","funded")||!data().claims[o.creator])return;
+    o.status="accepted";ledger(o,"Commission accepted","The creator accepted the independent evaluation brief.");persist("Commission accepted.",n);
+  }
+  function confirmEnd(n,next) {
+    const o=lookup(n);if(!["withdrawn","declined"].includes(next)||!canAct(o,next==="withdrawn"?"brand":"creator","funded"))return;
+    const label=next==="withdrawn"?"Withdraw offer":"Decline offer";
+    openModal(label,'<div class="mk-form"><p>'+money(o.amount)+' will be returned to the brand’s demo balance. This closes the invitation.</p><div class="mk-actions">'+btn(label,"Market.end(\'"+n+"\',\'"+next+"\')",true)+btn("Keep offer","Market.detail(\'"+n+"\')")+'</div></div>');
+  }
+  function end(n,next) {
+    const o=lookup(n);if(!["withdrawn","declined"].includes(next)||!canAct(o,next==="withdrawn"?"brand":"creator","funded"))return;
+    if(next==="declined"&&!data().claims[o.creator])return;
+    o.status=next;ledger(o,"Escrow refunded","The offer was "+next+". "+money(o.amount)+" returned to the brand.");persist("Offer closed and demo funds refunded.",n);
+  }
+  const disclosure = o => "Sponsored evaluation funded by "+o.ctx.brand+". The publisher independently selected the method and retains full editorial control.";
+  function publishForm(n) {
+    const o=lookup(n);if(!canAct(o,"creator","accepted"))return;
+    openModal("Submit the published evaluation",'<form class="mk-form" onsubmit="Market.publish(event,\''+n+'\')"><p>Attach the evaluation on your verified publication and the supporting technical artifact.</p>'+btn("Fill sample delivery","Market.fill(this.form,\'"+n+"\')")+
+      field("Publication title",'<input name="title" maxlength="180" minlength="5" required>')+field("Published page on "+text(who(o.creator).domain),'<input required type="url" name="url" placeholder="https://">')+
+      field("Test harness, dataset or methodology URL",'<input required type="url" name="artifact" placeholder="https://">')+field("Method and findings",'<textarea name="method" rows="3" minlength="24" maxlength="1500" required></textarea>')+
+      '<div class="mk-context"><h3>Required sponsorship disclosure</h3><p>'+text(disclosure(o))+'</p></div><label class="mk-check"><input type="checkbox" name="disclosed" required><span>The published evaluation includes this disclosure and reports the independent findings.</span></label>'+errorBox+'<div class="mk-actions"><button class="btn primary">Publish &amp; release escrow</button>'+btn("Back to offer","Market.detail(\'"+n+"\')")+'</div></form>');
+  }
+  function fill(f,n){
+    const o=lookup(n);if(!canAct(o,"creator","accepted"))return;const domain=who(o.creator).domain;
+    f.elements.title.value=o.ctx.brand+" evaluation: methods and trade-offs";
+    f.elements.url.value="https://"+domain+"/evaluations/"+o.id;
+    f.elements.artifact.value="https://"+domain+"/methods/"+o.id;
+    f.elements.method.value="Demo delivery: each configuration processed the same replay workload in three runs. Median times were 42, 49 and 57 seconds. The fastest configuration produced three failed checks. The other two produced zero.";
+  }
+  function publish(ev,n) {
+    const f=formOf(ev),o=lookup(n);if(!canAct(o,"creator","accepted")||!data().claims[o.creator])return;
+    const page=safeUrl(f.elements.url.value),artifact=safeUrl(f.elements.artifact.value),domain=who(o.creator).domain.replace(/^www\./,'').toLowerCase();
+    if(!page || (page.hostname!==domain && !page.hostname.endsWith("."+domain)) || page.pathname==="/")return error(f,"Use the HTTPS URL of an article on "+domain+".");
+    if(!artifact||artifact.href===page.href||artifact.pathname==="/")return error(f,"Provide a separate HTTPS link to the supporting technical artifact.");
+    const title=f.elements.title.value.trim(),method=f.elements.method.value.trim();
+    if(title.length<5||method.length<24||!f.elements.disclosed.checked)return error(f,"Add the publication title, evaluation method and disclosure confirmation.");
+    o.delivery={title,url:page.href,artifact:artifact.href,method,disclosure:disclosure(o),date:new Date().toISOString()};
+    o.status="published";ledger(o,"Publication submitted",title);ledger(o,"Escrow released",money(o.amount-dollars(o))+" paid to the creator. "+money(dollars(o))+" recorded as marketplace fees.");
+    persist("Demo publication recorded. Escrow released.",n);
+  }
+  function delivery(o) {
+    const d=o.delivery;
+    const artifact=safeUrl(d.artifact);
+    const link=artifact && !artifact.hostname.endsWith(".example")?'<a class="btn" target="_blank" rel="noopener noreferrer" href="'+text(artifact.href)+'">Open technical artifact</a>':btn("Inspect delivery record","Market.deliveryRecord(\'"+o.id+"\')");
+    return '<details class="mk-history"><summary>Published evaluation &amp; disclosure</summary><div class="mk-pub"><strong>'+text(d.title)+'</strong><p>'+text(d.method)+'</p><p>Publication: '+text(d.url)+'</p><p>Technical artifact: '+text(d.artifact)+'</p><blockquote>'+text(d.disclosure)+'</blockquote><div class="mk-actions">'+link+'</div></div></details>';
+  }
+  function deliveryRecord(n) {
+    const o=lookup(n);if(!o?.delivery)return;
+    const d=o.delivery,c=who(o.creator);
+    openModal("Publication record",'<article class="mk-form mk-pub"><p class="eyebrow">'+text(c.publication)+'</p><h3>'+text(d.title)+'</h3><p>By '+text(c.name)+' · '+stamp(d.date)+'</p><div class="mk-context"><b>Evaluation method and results</b><p>'+text(d.method)+'</p></div><div><b>Submitted artifact</b><p>'+text(d.artifact)+'</p></div><blockquote>'+text(d.disclosure)+'</blockquote><small>This local record preserves the creator’s submission. External artifact contents have not been independently verified.</small><div>'+btn("Back to commission","Market.detail(\'"+n+"\')")+'</div></article>');
+  }
+  function probeRows(o,day){
+    return o.ctx.cohort.map(r=>{
+      const a=hash(r.id+"|"+o.ctx.brand+"|"+o.creator+"|"+day)%100;
+      const recommended=r.recommended?a>17:a<14;
+      const cited=r.brandCited===null?null:(r.brandCited?a>21:a<15);
+      const frame=recommended?(a%4?"Shortlisted":"Shortlisted with caveats"):(cited?"Source coverage without recommendation":"No linked coverage");
+      const source=cited?(r.sourceUrls?.[0] || o.delivery.url):null;
+      return {id:r.id,prompt:r.prompt,engine:r.engine,recommended,brandCited:cited,framing:frame,source};
+    });
+  }
+  function run(n) {
+    const o=lookup(n);if(!o||o.status!=="published" || !o.ctx.cohort.length)return;
+    const next=DAYS.find(d=>!o.probes.includes(d));if(!next)return;
+    o.probes.push(next);ledger(o,"Day "+next+" checkpoint","The demo clock reached day "+next+" and replayed "+o.ctx.cohort.length+" matched sample answers.");persist("Day "+next+" snapshot recorded.",n);
+  }
+  function measurement(o) {
+    const rows=o.ctx.cohort;
+    if(!rows.length)return '<div class="mk-context"><h3>Follow-up measurements</h3><p>No baseline cohort is available for this brand. Lift cannot be calculated. Run a diagnostic on a covered demo domain to start a measured commission.</p></div>';
+    const base=rows.filter(r=>r.recommended).length,baseC=rows.filter(r=>r.brandCited).length,hasC=rows.every(r=>typeof r.brandCited==="boolean");
+    const first='<tr><th>Baseline</th><td>'+base+'/'+rows.length+' · '+pct(base,rows.length)+'</td>'+(hasC?'<td>'+baseC+'/'+rows.length+'</td>':'')+'<td>—</td></tr>';
+    const measured=DAYS.map(d=>{
+      if(!o.probes.includes(d))return '<tr class="mk-pending"><th>Day '+d+'</th><td>Scheduled · '+dayDate(o.delivery.date,d)+'</td>'+(hasC?'<td>—</td>':'')+'<td>—</td></tr>';
+      const p=probeRows(o,d),hits=p.filter(r=>r.recommended).length,change=100*(hits-base)/p.length;
+      return '<tr><th>Day '+d+'</th><td>'+hits+'/'+p.length+' · '+pct(hits,p.length)+'</td>'+(hasC?'<td>'+p.filter(r=>r.brandCited).length+'/'+p.length+'</td>':'')+'<td>'+(change>0?'+':'')+change.toFixed(1)+' pp</td></tr>';
+    }).join("");
+    const next=DAYS.find(d=>!o.probes.includes(d));
+    return '<div class="mk-measure"><p class="eyebrow">Post-publication</p><h3>Matched-prompt follow-up</h3><p>Advance the demo clock to replay a simulated checkpoint against the frozen prompt and engine cohort. Observed movement alone cannot establish sponsorship impact.</p><div class="mk-scroll"><table><thead><tr><th>Window</th><th>Brand recommended</th>'+(hasC?'<th>Source coverage¹</th>':'')+'<th>Rec. change</th></tr></thead><tbody>'+first+measured+'</tbody></table></div>'+(hasC?'<small>¹ Matched answers citing a third-party page that covers the brand.</small>':'')+
+      '<div class="mk-actions">'+(next?btn("Advance to day "+next,"Market.run(\'"+o.id+"\')",true):'<span class="mk-tag">All checkpoints complete</span>')+
+      (o.probes.length?btn("Inspect answer evidence","Market.evidence(\'"+o.id+"\',"+o.probes[o.probes.length-1]+",0)"):'')+'</div></div>';
+  }
+  function evidence(n,day,page=0) {
+    const o=lookup(n);if(!o||!o.probes.includes(day))return;
+    const p=probeRows(o,day),size=8,offset=Math.max(0,Math.min(Math.ceil(p.length/size)-1,page))*size;
+    openModal("Day "+day+" answer evidence",'<div class="mk-form">'+field("Completed checkpoint",'<select onchange="Market.evidence(\''+n+'\',Number(this.value),0)">'+selectOpts(o.probes.map(d=>[String(d),"Day "+d]),String(day))+'</select>')+'<p>Baseline and simulated follow-up use the same engine and prompt. Framing is derived from the recommendation and cited coverage at each checkpoint.</p><div class="mk-evidence">'+p.slice(offset,offset+size).map((r,i)=>'<article><small>'+text(r.engine)+'</small><strong>'+text(r.prompt)+'</strong><span>Brand recommended: '+(o.ctx.cohort[offset+i].recommended?'Yes':'No')+' → '+(r.recommended?'Yes':'No')+'</span><span>Framing: '+text(o.ctx.cohort[offset+i].recommended?'Shortlisted':o.ctx.cohort[offset+i].brandCited?'Source coverage without recommendation':'No linked coverage')+' → '+text(r.framing)+'</span>'+(r.source?'<small style="overflow-wrap:anywhere">Follow-up source: '+text(r.source)+'</small>':'')+'</article>').join("")+'</div><small>Showing '+(offset+1)+'–'+Math.min(offset+size,p.length)+' of '+p.length+' answers</small><div class="mk-actions">'+(offset?btn("Previous","Market.evidence(\'"+n+"\',"+day+","+(page-1)+")"):'')+(offset+size<p.length?btn("Next","Market.evidence(\'"+n+"\',"+day+","+(page+1)+")"):'')+btn("Back to commission","Market.detail(\'"+n+"\')")+'</div></div>');
+  }
+
+  window.Market={render:renderDesk,start,role,inbox,detail,reprice,fund,claim,verify,accept,confirmEnd,end,publishForm,fill,publish,deliveryRecord,run,evidence};
+})();
+
+</script>
+<script>
+/* The public demo uses original, fictional field notes and browser-local receipts. */
+window.Network = (() => {
+  const verticals = { observability: 'Observability', billing: 'Usage-based billing' };
+  const notes = [
+    {id:'sampling', author:'mara', vertical:'observability', type:'Lab note', title:'What a tail sampler keeps', intro:'A two-policy replay of the same trace stream shows which failures survive sampling.', sections:[
+      ['Capture policy','We replayed 10,000 synthetic traces, including 200 traces marked as errors. A 10% head sampler retained 21 errors. A tail policy configured to keep all error traces retained 196. Four error spans arrived after its decision window.'],
+      ['Memory trade-off','The tail sampler buffered unfinished traces for 15 seconds. At peak replay throughput its memory use reached 480 MB, compared with 62 MB for head sampling. These values describe this fixture and configuration.'],
+      ['Reproducing the test','Replay identical trace IDs at a fixed arrival rate, preserve the late spans, and count complete error traces against the original trace manifest.']]},
+    {id:'retention', author:'theo', vertical:'observability', type:'Cost study', title:'The price of a longer trace window', intro:'A retention model separates ingestion charges from the cost of keeping old traces searchable.', sections:[
+      ['Retention model','In a 100 GB per day fixture, a 30-day retention window holds 3,000 GB before compression. Extending retention to 90 days raises stored volume to 9,000 GB at the same ingestion rate.'],
+      ['Query cost','We split hot and archived traces by age. The archived tier cut modeled storage spend by 38%, while a 60-day incident search took 14 seconds instead of 3 seconds.'],
+      ['Cost boundary','The estimate includes storage and query charges at the fixture rates. It excludes egress, engineering time, and vendor discounts.']]},
+    {id:'cardinality', author:'ines', vertical:'observability', type:'Field report', title:'When labels multiply', intro:'An instrumentation audit traces a sudden rise in series count to a single label.', sections:[
+      ['Unbounded labels','Adding customer ID as a metric label grew active series from 2,400 to 128,000 in the synthetic workload. The number of requests stayed constant.'],
+      ['A smaller index','Moving customer IDs into trace attributes and retaining service and region labels cut active series to 2,700. Individual requests remained searchable by trace ID.']]},
+    {id:'alerts', author:'noah', vertical:'observability', type:'Operator guide', title:'Alert windows during a noisy release', intro:'A release replay compares short and sustained error windows.', sections:[
+      ['Alert tuning','During one simulated 90-minute release, a single two-minute error window produced 12 pages. Requiring two consecutive windows produced four pages and delayed the first sustained incident alert by two minutes.'],
+      ['Scope','Transient spikes lasted less than three minutes in this scenario. Services with tight error budgets should replay their own incident logs before changing thresholds.']]},
+    {id:'retries', author:'sana', vertical:'billing', type:'Lab note', title:'Counting retries exactly once', intro:'A usage-meter replay tests whether duplicate requests become duplicate charges.', sections:[
+      ['Idempotency test','We sent 1,000 unique usage events, then retried 80 of them with the same event IDs. Deduplication on account ID and event ID produced 1,000 billable units. A naive append-only count produced 1,080.'],
+      ['Replay window','The fixture retained deduplication keys for 48 hours. A retry arriving on day three was billed twice. The replay window must cover the longest retry interval the producer supports.'],
+      ['Verification','Reconcile the invoice line items against the distinct accepted event IDs. Compare both unit totals and customer-level assignments.']]},
+    {id:'late', author:'leo', vertical:'billing', type:'Implementation note', title:'Late usage at invoice close', intro:'A billing run examines what happens when metered events arrive after the cutoff.', sections:[
+      ['Invoice cutoff','In our simulated month-end batch, 42 of 5,000 events arrived after invoice close. Timestamping by event time assigned them to the original month, while arrival time assigned them to the next month.'],
+      ['Adjustment trail','We kept the closed invoice immutable and issued one linked adjustment for late events. Each adjustment line retained the original event ID and service date.']]},
+    {id:'credits', author:'aya', vertical:'billing', type:'Field report', title:'Tracing prepaid credit balances', intro:'A ledger replay follows usage across expiring and rolling credit grants.', sections:[
+      ['Consumption order','The fixture applied the soonest-expiring credit grant first. A 60-unit charge used 40 promotional credits and 20 purchased credits under that policy.'],
+      ['Reconciliation','Recording each debit against a grant ID let the reviewer reconstruct both the customer balance and the unused promotional amount at expiry.']]},
+    {id:'tiers', author:'eli', vertical:'billing', type:'Operator guide', title:'Testing the boundaries of tiered rates', intro:'Boundary-value fixtures catch pricing errors at the first and last unit of each tier.', sections:[
+      ['Graduated pricing','Our fixture charged the first 100 units at $1 each and subsequent units at $0.80 each. At 101 units the expected invoice was $100.80.'],
+      ['Volume pricing','With a volume rate of $0.80 for all units once usage exceeded 100, the same 101 units cost $80.80. The difference changes how test cases should express tier boundaries.']]}
+  ];
+  const byId = id => notes.find(n => n.id === id);
+  const name = id => Graph.creators.find(c => c.id === id)?.name || id;
+  const publication = id => Graph.creators.find(c => c.id === id)?.publication || 'Creator archive';
+  const vh = value => Object.hasOwn(verticals,value) ? value : 'observability';
+  const money = n => (n/100).toLocaleString('en-US',{style:'currency',currency:'USD'});
+  const period = () => new Date().toISOString().slice(0,7);
+  const txDate = d => new Date(d).toLocaleDateString('en-US',{month:'short', day:'numeric', year:'numeric', timeZone:'UTC'});
+  const safe = value => esc(String(value??''));
+  const choice = (list, val, fn) => '<label class="nx-picker">Vertical <select aria-label="Vertical" onchange="Network.'+fn+'(this.value)">'+Object.entries(list).map(([k,v])=>'<option value="'+k+'" '+(k===val?'selected':'')+'>'+safe(v)+'</option>').join('')+'</select></label>';
+  const btn = (label,action,primary=false) => '<button type="button" class="btn '+(primary?'primary':'')+'" onclick="'+action+'">'+safe(label)+'</button>';
+  const htmlTitle = (kicker,title,description) => '<div class="nx-title"><div class="eyebrow">'+kicker+'</div><h1>'+title+'</h1><p>'+description+'</p></div>';
+  function state() {
+    if (!appState.network) {
+      appState.network={licenseVertical:'observability',readerVertical:'observability',licenseTab:'feed',rights:{},contracts:{},events:[],subscriptions:[],activity:[],questions:{},drafts:{}};
+      notes.forEach((n,i)=>appState.network.rights[n.id]={feed:i%4<2,bundle:i%4<3});
+    }
+    return appState.network;
+  }
+  function commit(message) { save(); render(); if(message) toast(message); }
+  function permitted(v,scope) {return notes.filter(n=>n.vertical===v && state().rights[n.id]?.[scope]);}
+  function subscribed(v) {return state().subscriptions.find(s=>s.vertical===v && s.period===period());}
+  function selected(k,v) {state()[k]=vh(v);commit();}
+  function style() {return `<style>
+    .nx{max-width:1360px;margin:auto}.nx *{box-sizing:border-box}.nx .nx-title h1,.nx .nx-hero h2,.nx .nx-feature h2{letter-spacing:-.045em;line-height:1.05;font-weight:600;margin:.48em 0 .24em}.nx .nx-title h1{font-size:clamp(34px,4vw,52px)}.nx-title p,.nx-hero p,.nx-feature p,.nx-quiet{color:#535d6c;line-height:1.55}.nx-title p{max-width:66ch;margin:.7em 0}.nx-top,.nx-between,.nx-foot,.nx-subhead{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}.nx .nx-top{margin:0 0 24px}.nx-picker{display:flex;align-items:center;gap:10px;color:#48515e;font-size:14px}.nx select,.nx input,.nx textarea,.nx-dialog select,.nx-dialog input{font:inherit;border:1px solid #bcc2ca;border-radius:6px;padding:9px 12px;background:white;color:#202730;max-width:100%}.nx-tabs{display:flex;gap:22px;border-bottom:1px solid #d3d6dc;margin-bottom:24px;overflow:auto}.nx-tab{background:none;border:0;border-bottom:3px solid transparent;padding:12px 2px;font:inherit;font-weight:600;color:#626a76;white-space:nowrap;cursor:pointer}.nx-tab[aria-current=true]{border-color:#ad6a14;color:#181c23}.nx-hero{position:relative;background:#20252d;color:#fff;border-radius:12px;padding:clamp(24px,3vw,42px);margin-bottom:22px;overflow:hidden}.nx .nx-hero h2{font-size:clamp(26px,3.3vw,44px);max-width:26ch}.nx-hero p{color:#d2d5db;margin:10px 0 22px;max-width:61ch}.nx-hero .eyebrow{color:#ecc589}.nx-hero .nx-tag{border-color:#59616a;color:#d5dae2}.nx-tags{display:flex;gap:8px;flex-wrap:wrap}.nx-tag{display:inline-flex;align-items:center;font-size:12px;line-height:1.25;border:1px solid #d2d7de;border-radius:999px;padding:5px 10px;color:#4f5965;background:transparent}.nx-panes{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(245px,1fr);gap:18px;align-items:start}.nx-panel{background:#fff;border:1px solid #dce0e6;border-radius:10px;padding:clamp(17px,2.3vw,29px);margin-bottom:18px}.nx .nx-panel h2,.nx .nx-panel h3{margin:0;line-height:1.2;letter-spacing:-.022em}.nx-panel h2{font-size:23px}.nx-panel h3{font-size:18px}.nx-panel p,.nx-dialog p{line-height:1.5}.nx-list{margin:18px 0 0}.nx-item{padding:16px 0;border-top:1px solid #e2e5ea}.nx-item:last-child{padding-bottom:0}.nx-item p{margin:5px 0 0;font-size:14px;color:#515d69}.nx-note-type{color:#846022;font-size:12px;font-weight:650;letter-spacing:.07em;text-transform:uppercase}.nx-pub{font-size:14px;color:#55616f;margin:5px 0 12px}.nx-action{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.nx button:focus-visible,.nx [href]:focus-visible{outline:3px solid #ba811f;outline-offset:2px}.nx-foot{border-top:1px solid #dce1e6;margin-top:17px;padding-top:16px;font-size:13px;color:#56616d}.nx-steps{margin:17px 0 0;padding:0;list-style:none}.nx-steps li{padding:12px 0;border-top:1px solid #e1e5ec;font-size:14px;color:#505c68}.nx-steps strong{display:block;font-size:15px;color:#222a34}.nx-check{display:inline-flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}.nx-check input{width:17px;height:17px;accent-color:#956111}.nx-rights .nx-item{display:grid;grid-template-columns:minmax(190px,1fr) minmax(115px,.5fr) minmax(115px,.5fr);gap:15px;align-items:center}.nx-figures{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}.nx-figure{background:#fff;border:1px solid #dce0e6;border-radius:9px;padding:17px}.nx-figure strong{display:block;font-size:clamp(19px,2.6vw,30px);letter-spacing:-.05em}.nx-figure span{display:block;color:#57626f;font-size:13px}.nx-lab{background:#f5f6f8;border:1px solid #dce1e7;border-radius:8px;padding:15px;overflow-wrap:anywhere}.nx-lab code,.nx-dialog pre{white-space:pre-wrap;overflow-wrap:anywhere}.nx-rank{display:grid;grid-template-columns:minmax(90px,1fr) 1fr auto;gap:12px;align-items:center;margin:13px 0;font-size:14px}.nx-bar{width:100%;height:5px;background:#e6e8ec;border-radius:3px}.nx-bar i{display:block;height:100%;background:#aa7222;border-radius:3px}.nx-feature{background:#fbf7ef;border-color:#e5d7bf}.nx .nx-feature h2{font-size:clamp(25px,3vw,35px)}.nx-src{background:#f5f6f8;border-left:3px solid #b57d2d;padding:12px 16px;margin:12px 0}.nx-src blockquote{margin:7px 0;line-height:1.5}.nx-ask{display:flex;gap:9px;margin-top:18px;align-items:stretch}.nx-ask input{min-width:0;flex:1}.nx-footnote{font-size:13px;color:#586472;line-height:1.5}.nx-gridplans{display:grid;grid-template-columns:1fr 1fr;gap:12px}.nx-plan{border:1px solid #d6dce2;padding:16px;border-radius:8px;display:grid;gap:8px}.nx-plan b{font-size:21px}.nx-dialog article{margin:17px 0}.nx-dialog h3{margin:0 0 5px}.nx-dialog p{margin:5px 0 13px}.nx-dialog .nx-lab{font-size:13px}.nx-empty{padding:14px 0;color:#596470;line-height:1.5}.nx .nx-suggest{font:inherit;font-size:13px;border:0;text-decoration:underline;text-underline-offset:3px;background:none;color:#755116;padding:6px 0;cursor:pointer}.nx-item .btn{white-space:normal}.nx small{font-size:13px}@media(max-width:860px){.nx-panes{grid-template-columns:1fr}.nx .nx-top{align-items:flex-start}.nx-picker{margin-left:0}}@media(max-width:560px){.nx .nx-rights .nx-item{grid-template-columns:1fr 1fr}.nx-rights .nx-item>div{grid-column:1/-1}.nx-figures{gap:5px}.nx-figure{padding:11px 7px}.nx-tabs{gap:16px}.nx-gridplans{grid-template-columns:1fr}.nx-ask{flex-wrap:wrap}.nx-ask input{width:100%;flex:auto}.nx-rank{grid-template-columns:1fr .65fr auto}.nx-ask .btn{width:100%}}
+  </style>`;}
+  const head = (title,desc,v,fn) => '<div class="nx-top"><div>'+htmlTitle('CREATOR NETWORK',title,desc)+'</div>'+choice(verticals,v,fn)+'</div>';
+  function licensing() {
+    const s=state(),v=s.licenseVertical;
+    const tabs=[['feed','Licensed feed'],['rights','Creator rights'],['royalties','Royalties']];
+    return style()+'<div class="nx">'+head('Archive licensing','License creator-approved field notes and follow each retrieval through to its royalty.',v,'setLicenseVertical')+'<nav class="nx-tabs" aria-label="Licensing views">'+tabs.map(([id,label])=>'<button class="nx-tab" aria-current="'+(s.licenseTab===id)+'" onclick="Network.tab(\''+id+'\')">'+label+'</button>').join('')+'</nav>'+(s.licenseTab==='rights'?rights(v):s.licenseTab==='royalties'?royalties(v):feed(v))+'</div>';
+  }
+  function feed(v) {
+    const s=state(), corpus=permitted(v,'feed'), contract=s.contracts[v];
+    const rows=corpus.map(n=>'<div class="nx-item nx-between"><div><div class="nx-note-type">'+n.type+'</div><h3>'+safe(n.title)+'</h3><p>'+safe(publication(n.author))+' · '+safe(name(n.author))+'</p></div>'+btn(contract?'Retrieve':'View scope',contract?"Network.retrieve('"+n.id+"')":"Network.terms()")+'</div>').join('');
+    return '<section class="nx-hero"><div class="eyebrow">LICENSED DATA FEED</div><h2>'+verticals[v]+' archive</h2><p>Original technical notes available for internal retrieval and attributed research answers.</p><div class="nx-tags"><span class="nx-tag">'+corpus.length+' opted-in notes</span><span class="nx-tag">$0.10 per retrieval</span><span class="nx-tag">'+(contract?'Demo license active':'License available')+'</span></div></section><div class="nx-panes"><section class="nx-panel"><div class="nx-subhead"><h2>Available to retrieve</h2>'+btn('Manage rights',"Network.tab('rights')")+'</div><div class="nx-list">'+(rows||'<p class="nx-empty">No creator currently licenses a note in this vertical. Open Creator rights to enroll a sample note.</p>')+'</div></section><aside class="nx-panel"><div class="eyebrow">BUYER ACCESS</div><h2 style="margin-top:8px">'+(contract?'Feed license active':'Open a feed license')+'</h2><p class="nx-quiet">'+(contract?'Each retrieval creates one usage receipt and credits the author.':'Review the permitted uses and activate a simulated license for this vertical.')+'</p>'+btn(contract?'Review license':'Review & activate license','Network.terms()',!contract)+'<ul class="nx-steps"><li><strong>Usage price</strong>$0.10 per successful retrieval</li><li><strong>Creator royalty</strong>$0.08 per retrieval, credited immediately</li><li><strong>Scope</strong>Internal RAG · attribution required</li></ul><div class="nx-foot">Demo metering. No real billing.</div></aside></div>';
+  }
+  function terms() {
+    const s=state(),v=s.licenseVertical,contract=s.contracts[v];
+    openModal('Feed license', '<div class="nx-dialog"><div class="eyebrow">'+verticals[v].toUpperCase()+'</div><p>Each authorized retrieval of an enrolled note costs $0.10 in demo funds. The author earns $0.08 and CiteGraph receives $0.02.</p><ul><li>Use the passage for internal search and retrieval-augmented answers.</li><li>Credit the author and publication on every excerpt.</li><li>Model training, resale, and redistribution of the archive are outside this grant.</li><li>A withdrawn note immediately leaves the feed. Previously recorded charges are retained.</li></ul><p class="nx-footnote">This sample contract applies to this browser’s demo workspace.</p>'+btn(contract?'Close license details':'Activate demo license',contract?'closeModal()':'Network.activate()',true)+'</div>');
+  }
+  function activate() {
+    const s=state(),v=s.licenseVertical;
+    if(!s.contracts[v])s.contracts[v]={opened:Date.now(),scope:'internal-rag'};
+    closeModal();commit('Demo license activated');
+  }
+  function retrieve(id) {
+    const s=state(),n=byId(id);
+    if(!n||n.vertical!==s.licenseVertical||!s.contracts[n.vertical]||!s.rights[id]?.feed) return toast('An active license and creator permission are required.');
+    const receipt={seq:s.events.length+1,at:Date.now(),id:n.id,author:n.author,vertical:n.vertical,gross:10,creator:8,platform:2};
+    s.events.push(receipt);save();render();viewReceipt(receipt.seq);
+  }
+  function viewReceipt(seq) {
+    const event=state().events.find(e=>e.seq===seq); if(!event)return;
+    const n=byId(event.id), hasAccess=!!state().rights[n.id]?.feed;
+    openModal('Retrieval receipt #'+String(seq).padStart(4,'0'),'<div class="nx-dialog"><div class="eyebrow">'+txDate(event.at)+' · INTERNAL RAG</div><h3 style="margin-top:16px">'+safe(n.title)+'</h3><p>Attribution · '+safe(name(n.author))+' / '+safe(publication(n.author))+'</p><p>Metered '+money(event.gross)+' · creator '+money(event.creator)+' · platform '+money(event.platform)+'</p>'+(hasAccess?'<div class="nx-lab"><strong>Licensed retrieval payload</strong><pre>'+safe(JSON.stringify({document:n.id,source:n.title,attribution:name(n.author)+' / '+publication(n.author),scope:'internal-rag',passages:n.sections.map(([heading,text])=>({heading,text}))},null,2))+'</pre></div>':'<p>Access was withdrawn. This receipt preserves the usage and royalty record.</p>')+'</div>');
+  }
+  function rights(v) {
+    const rows=notes.filter(n=>n.vertical===v).map(n=>'<div class="nx-item"><div><h3>'+safe(name(n.author))+'</h3><p>'+safe(n.title)+'</p></div>'+['feed','bundle'].map(k=>'<label class="nx-check"><input type="checkbox" '+(state().rights[n.id]?.[k]?'checked':'')+' onchange="Network.right(\''+n.id+'\',\''+k+'\',this.checked)" aria-label="'+safe(name(n.author))+' '+k+' permission">'+(k==='feed'?'Licensed feed':'Reader bundle')+'</label>').join('')+'</div>').join('');
+    return '<section class="nx-panel nx-rights"><div class="eyebrow">CREATOR WORKSPACE · DEMO ROLE</div><h2 style="margin-top:9px">Archive permissions</h2><p class="nx-quiet">Act as each sample rights holder. Each grant covers the named note and can be changed independently. Removing permission closes future access immediately.</p><div class="nx-list">'+rows+'</div><div class="nx-foot">Feed access earns per retrieval. Bundle access participates in this month’s reader pool.</div></section>';
+  }
+  function right(id,scope,enabled) {
+    const s=state(),n=byId(id);if(!n||!['feed','bundle'].includes(scope)||n.vertical!==s.licenseVertical)return;
+    s.rights[id][scope]=!!enabled;commit(enabled?'Archive permission granted':'Archive permission withdrawn');
+  }
+  function allocate(v) {
+    const s=state(),sub=subscribed(v),pool=sub?Math.round(sub.amount*.7):0;
+    const activity=s.activity.filter(a=>a.vertical===v&&a.period===period());
+    const scores={};
+    for(const a of activity)scores[a.author]=(scores[a.author]||0)+(a.kind==='cite'?2:1);
+    const all=Object.values(scores).reduce((a,b)=>a+b,0);
+    const parts=Object.entries(scores).map(([author,score])=>({author,score,amount:Math.floor(pool*score/all),rem:(pool*score)%all}));
+    let remaining=pool-parts.reduce((a,b)=>a+b.amount,0);
+    parts.sort((a,b)=>b.rem-a.rem||a.author.localeCompare(b.author));
+    for(const p of parts){if(remaining>0){p.amount++;remaining--;}}
+    return {pool,parts:parts.sort((a,b)=>b.score-a.score||a.author.localeCompare(b.author)),all,activity,sub};
+  }
+  function royalties(v) {
+    const s=state(),events=s.events.filter(e=>e.vertical===v),pool=allocate(v);
+    const amounts=events.reduce((a,e)=>[a[0]+e.gross,a[1]+e.creator,a[2]+e.platform],[0,0,0]);
+    let list=events.slice().reverse().map(e=>'<div class="nx-item nx-between"><div><strong>'+safe(name(e.author))+'</strong><p>Receipt #'+String(e.seq).padStart(4,'0')+' · '+txDate(e.at)+' · '+safe(byId(e.id).title)+'</p></div>'+btn(money(e.creator)+' receipt','Network.viewReceipt('+e.seq+')')+'</div>').join('');
+    const distribution=pool.parts.map(p=>'<div class="nx-rank"><span>'+safe(name(p.author))+'</span><span class="nx-bar" aria-hidden="true"><i style="width:'+Math.round(p.score/pool.all*100)+'%"></i></span><strong>'+money(p.amount)+'</strong></div>').join('');
+    return '<div class="nx-figures">'+[[events.length,'Metered retrievals'],[money(amounts[1]),'Feed royalties · all time'],[money(pool.pool),'Bundle pool · this month']].map(([n,l])=>'<div class="nx-figure"><strong>'+n+'</strong><span>'+l+'</span></div>').join('')+'</div><div class="nx-panes"><section class="nx-panel"><h2>Retrieval ledger</h2><p class="nx-quiet">Each successful archive retrieval records a separate creator payment.</p>'+ (list||'<p class="nx-empty">No receipts yet. Retrieve an enrolled note from the licensed feed to create the first one.</p>')+'<div class="nx-foot"><span>Gross '+money(amounts[0])+'</span><span>Platform '+money(amounts[2])+'</span></div></section><aside class="nx-panel"><div class="eyebrow">'+period()+' · PROJECTED</div><h2 style="margin-top:9px">Reader pool</h2><p class="nx-quiet">70% of simulated bundle revenue goes to enrolled creators. One unique read earns one point. A source cited for a distinct subscriber question earns two.</p>'+(distribution||'<p class="nx-empty">'+(pool.sub?'The pool is unallocated until the first qualifying reader action.':'Activate a bundle in Reader to fund the pool.')+'</p>')+'<div class="nx-foot">Monthly allocation preview · demo funds</div></aside></div>';
+  }
+  function reader() {
+    const s=state(),v=s.readerVertical,corpus=permitted(v,'bundle'),sub=subscribed(v);
+    const latest=corpus[0],q=s.questions[v],suggestion=v==='observability'?'How many errors did the tail sampler retain?':'How do retries affect billable usage?';
+    const signature=corpus.map(n=>n.id).join('|');
+    const visibleAnswer=sub&&q&&q.signature===signature?questionResult(q):'';
+    const feature=latest?'<section class="nx-panel nx-feature"><div class="nx-note-type">FEATURED FIELD NOTE</div><h2>'+safe(latest.title)+'</h2><p>'+safe(latest.intro)+'</p><div class="nx-pub">'+safe(name(latest.author))+' · '+safe(publication(latest.author))+'</div>'+btn(sub?'Read note':'Preview note',"Network.readNote('"+latest.id+"')",true)+'</section>':'';
+    const items=corpus.filter(n=>n!==latest).map(n=>'<div class="nx-item nx-between"><div><div class="nx-note-type">'+n.type+'</div><h3>'+safe(n.title)+'</h3><p>'+safe(name(n.author))+' · '+safe(publication(n.author))+'</p></div>'+btn(sub?'Read note':'Preview note',"Network.readNote('"+n.id+"')")+'</div>').join('');
+    const planLabel=sub?(sub.plan==='team'?'Team subscription':'Individual subscription'):'Subscribe to this bundle';
+    const access='<section class="nx-panel"><div class="eyebrow">BUNDLE ACCESS</div><h2 style="margin-top:9px">'+planLabel+'</h2><p class="nx-quiet">'+(sub?'Active for '+period()+'. Your reading activity contributes to the monthly creator pool.':'Read the full archive and trace every research answer to a passage from an enrolled creator.')+'</p>'+btn(sub?'Manage subscription':'Choose a plan',sub?'Network.managePlan()':'Network.plans()',!sub)+'<div class="nx-foot">'+(sub?(sub.members.length+' / '+sub.seats+' seats · '+money(sub.amount)+' demo payment'):'From $24 / month · simulated subscription')+'</div></section>';
+    return style()+'<div class="nx">'+head('Research reader','Read primary technical notes and ask questions within the enrolled archive.',v,'setReaderVertical')+'<div class="nx-panes"><div style="min-width:0">'+feature+'<section class="nx-panel"><div class="nx-subhead"><h2>'+verticals[v]+' reading list</h2><span class="nx-tag">'+corpus.length+' enrolled</span></div>'+(items||'<p class="nx-empty">'+(latest?'The featured note is the only enrolled note.':'No archive notes are currently enrolled.')+'</p>')+'</section><section class="nx-panel" id="nx-research"><div class="eyebrow">BOUNDED RESEARCH</div><h2 style="margin-top:9px">Ask the archive</h2><p class="nx-quiet">Search the full text of this bundle. Matching passages carry the original source and test conditions.</p>'+(sub?'<form class="nx-ask" onsubmit="event.preventDefault(); Network.ask(this.elements.question.value)"><input id="nx-question" name="question" aria-label="Research question" maxlength="240" required placeholder="Ask about this archive" value="'+safe(q?.query||'')+'"><button class="btn primary" type="submit">Ask</button></form><button class="nx-suggest" onclick="Network.suggest()">'+safe(suggestion)+'</button>'+visibleAnswer:btn('Unlock archive research','Network.plans()'))+'</section></div><aside>'+access+'<section class="nx-panel"><div class="eyebrow">ENROLLED PUBLICATIONS</div><ul class="nx-steps">'+corpus.map(n=>'<li><strong>'+safe(publication(n.author))+'</strong>'+safe(name(n.author))+'</li>').join('')+'</ul><div class="nx-foot">Original sample archive · creator-authorized use</div></section></aside></div></div>';
+  }
+  function plans() {
+    const s=state(),v=s.readerVertical;if(subscribed(v))return managePlan();
+    const options=[['individual','Individual',24,1],['team','Team',79,5]];
+    openModal('Choose a bundle plan','<div class="nx-dialog"><p>Unlock the '+verticals[v]+' archive for the current demo month. Both plans include full notes and source-grounded research.</p><div class="nx-gridplans">'+options.map(([key,label,price,seats])=>'<div class="nx-plan"><strong>'+label+'</strong><b>$'+price+' <small>/ month</small></b><span>'+seats+' '+(seats===1?'seat':'seats')+'</span>'+btn('Activate '+label.toLowerCase(),"Network.subscribe('"+key+"')",key==='individual')+'</div>').join('')+'</div><p class="nx-footnote" style="margin-top:16px">One local demo charge through the end of '+period()+'. Current-month access is retained after cancellation. Payment and renewals are simulated.</p></div>');
+  }
+  function subscribe(plan) {
+    const s=state(),v=s.readerVertical;if(!['individual','team'].includes(plan))return;
+    if(!subscribed(v))s.subscriptions.push({plan,vertical:v,period:period(),amount:plan==='team'?7900:2400,seats:plan==='team'?5:1,members:['Workspace owner'],cancelled:false,at:Date.now()});
+    closeModal();commit('Bundle access activated');
+  }
+  function managePlan() {
+    const v=state().readerVertical,sub=subscribed(v);if(!sub)return plans();
+    openModal('Manage subscription','<div class="nx-dialog"><div class="eyebrow">'+verticals[v].toUpperCase()+' BUNDLE</div><p><strong>'+(sub.plan==='team'?'Team':'Individual')+'</strong> · '+money(sub.amount)+' · '+period()+'</p><p>'+sub.members.length+' of '+sub.seats+' seats assigned.</p><ul>'+sub.members.map(m=>'<li>'+safe(m)+'</li>').join('')+'</ul>'+(sub.members.length<sub.seats?'<form class="nx-ask" onsubmit="event.preventDefault(); Network.seat(this.elements.person.value)"><input name="person" maxlength="60" required aria-label="Team member name" placeholder="Team member name"><button class="btn" type="submit">Assign demo seat</button></form>':'')+'<p class="nx-footnote" style="margin-top:16px">Seat assignments stay in this demo. Revenue share for this subscription is '+money(Math.round(sub.amount*.7))+'.</p>'+btn(sub.cancelled?'Resume next renewal':'Cancel next renewal','Network.renewal()')+'<p class="nx-footnote">'+(sub.cancelled?'Renewal is cancelled. Current-month access is active.':'Demo renewal preference is on. No automatic charge occurs.')+'</p></div>');
+  }
+  function renewal() {
+    const sub=subscribed(state().readerVertical);if(!sub)return;
+    sub.cancelled=!sub.cancelled;save();render();managePlan();
+  }
+  function seat(raw) {
+    const sub=subscribed(state().readerVertical),member=String(raw).trim().slice(0,60);
+    if(!sub||sub.plan!=='team'||!member||sub.members.length>=sub.seats)return;
+    if(sub.members.some(m=>m.toLowerCase()===member.toLowerCase()))return toast('This member already holds a seat.');
+    sub.members.push(member);save();render();managePlan();toast('Demo seat assigned');
+  }
+  function record(n,kind,key) {
+    const s=state();if(!subscribed(n.vertical)||!s.rights[n.id]?.bundle)return;
+    if(s.activity.some(a=>a.period===period()&&a.id===n.id&&a.kind===kind&&a.key===key))return;
+    s.activity.push({id:n.id,author:n.author,vertical:n.vertical,period:period(),kind,key,at:Date.now()});
+  }
+  function readNote(id) {
+    const s=state(),v=s.readerVertical,n=byId(id);if(!n||n.vertical!==v||!s.rights[id]?.bundle)return toast('This note is unavailable in the current bundle.');
+    const full=!!subscribed(v);
+    if(full) {record(n,'read','workspace');save();}
+    openModal(n.title,'<div class="nx-dialog"><div class="eyebrow">'+safe(n.type.toUpperCase())+' · '+(full?'FULL NOTE':'PREVIEW')+'</div><p><strong>'+safe(name(n.author))+'</strong> · '+safe(publication(n.author))+'</p><p>'+safe(n.intro)+'</p>'+(full?n.sections.map(([h,t])=>'<article><h3>'+safe(h)+'</h3><p>'+safe(t)+'</p></article>').join(''):'<p class="nx-footnote">Subscribe to read the methodology, results, and limitations.</p>'+btn('Choose a plan','Network.plans()',true))+'<p class="nx-footnote">Original fictional field note for the CiteGraph demo.</p></div>');
+  }
+  const stop=new Set('a an any the in from for when how does did what which at by each per using used about have has was were to and with i me us we that than their between these those your was my who where into within under can would much many could is are do of this it our tell should you use its above below after before'.split(' '));
+  const vocab={retained:'retain',kept:'retain',keep:'retain',keeps:'retain',retains:'retain',retention:'retain',sampling:'sampl',sampler:'sampl',sample:'sampl',samples:'sampl',sampled:'sampl',traces:'trace',tracing:'trace',costs:'cost',costing:'cost',charges:'charge',charged:'charge',billing:'bill',billed:'bill',billable:'bill',retries:'retry',retried:'retry',duplicate:'retry',duplicates:'retry',errors:'error',windows:'window',monthly:'month',invoice:'invoice',invoices:'invoice',events:'event',alerting:'alert',alerts:'alert',labels:'label',metrics:'metric',prices:'price',pricing:'price',units:'unit',credits:'credit',retaining:'retain',affected:'affect',affect:'affect',arising:'arise'};
+  function words(text) {
+    return [...new Set((text.toLowerCase().match(/[a-z0-9]+/g)||[]).filter(w=>!stop.has(w)).map(w=>vocab[w]||w))];
+  }
+  function matches(corpus,query) {
+    const terms=words(query);
+    if(!terms.length)return [];
+    const scored=corpus.flatMap(n=>{
+      const title=new Set(words(n.title));
+      return n.sections.map(([h,t],idx)=>{
+        const textSet=new Set(words(h+' '+t)),found=terms.filter(w=>textSet.has(w)),strong=terms.filter(w=>title.has(w)&&textSet.has(w));
+        return {id:n.id,idx,matched:found.length,score:found.length+strong.length*.65,found};
+      });
+    }).filter(m=>m.matched>=Math.min(2,terms.length)&&m.matched/terms.length>=.30);
+    scored.sort((a,b)=>b.score-a.score||b.matched-a.matched||a.idx-b.idx);
+    if(!scored.length)return [];
+    const selected=[scored[0]];
+    const other=scored.find(m=>m.id!==selected[0].id&&m.score>=scored[0].score*.75);
+    if(other)selected.push(other);
+    return selected.map(({id,idx})=>({id,idx}));
+  }
+  function ask(raw) {
+    const s=state(),v=s.readerVertical,query=String(raw).trim().slice(0,240);if(!subscribed(v))return plans();if(!query)return toast('Enter a question about this archive.');
+    const corpus=permitted(v,'bundle'),results=matches(corpus,query);
+    s.questions[v]={query,results,signature:corpus.map(n=>n.id).join('|')};
+    const key=words(query).sort().join(' ');
+    for(const r of results)record(byId(r.id),'cite',key);
+    save();render();
+    document.getElementById('nx-result')?.scrollIntoView({block:'nearest'});
+  }
+  function questionResult(q) {
+    const results=q.results.filter(r=>state().rights[r.id]?.bundle&&byId(r.id));
+    return '<div id="nx-result" aria-live="polite" style="margin-top:18px">'+(results.length?'<h3>Evidence from the archive</h3>'+results.map(r=>{
+      const n=byId(r.id),section=n.sections[r.idx];
+      return '<div class="nx-src"><div class="nx-note-type">'+safe(section[0])+'</div><blockquote>'+safe(section[1])+'</blockquote>'+btn(n.title,"Network.readNote('"+n.id+"')")+'<div class="nx-footnote" style="margin-top:8px">'+safe(name(n.author))+' · '+safe(publication(n.author))+'</div></div>';
+    }).join(''):'<div class="nx-lab"><strong>Insufficient archive evidence</strong><p>No enrolled passage matched this question closely enough. Try a specific method, metric, or finding from the reading list.</p></div>')+'</div>';
+  }
+  function suggest() {
+    const input=document.getElementById('nx-question');if(input){input.value=state().readerVertical==='observability'?'How many errors did the tail sampler retain?':'How do retries affect billable usage?';input.focus();}
+  }
+  return {licensing,reader,tab(id){if(['feed','rights','royalties'].includes(id)){state().licenseTab=id;commit();}},setLicenseVertical:v=>selected('licenseVertical',v),setReaderVertical:v=>selected('readerVertical',v),terms,activate,retrieve,viewReceipt,right,plans,subscribe,managePlan,seat,renewal,readNote,ask,suggest};
+})();
+
+</script>
+<script>
+'use strict';
+const storageKey = 'citegraph.workspace.v1';
+const pages = {
+  overview: {label: 'Overview', icon: 'graph', group: 'Research', view: () => Graph.render()},
+  market: {label: 'Sponsorships', icon: 'briefcase', group: 'Research', view: () => Market.render()},
+  licensing: {label: 'Licensing', icon: 'key', group: 'Network', view: () => Network.licensing()},
+  reader: {label: 'Reader', icon: 'book', group: 'Network', view: () => Network.reader()},
+  review: {label: 'Product review', icon: 'document', group: 'Project', view: () => reviewPage()}
+};
+const paths = {
+  graph:'<path d="m5 15 6-10 8 9-8 5-6-4Zm6-10v14"/><circle cx="5" cy="15" r="2"/><circle cx="11" cy="5" r="2"/><circle cx="19" cy="14" r="2"/><circle cx="11" cy="19" r="2"/>',
+  briefcase:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7M3 12q9 4 18 0M10 13.5v2h4v-2"/>',
+  key:'<circle cx="8" cy="9" r="4.5"/><path d="m11.4 12.3 7.8 7.8 2-2-1.6-1.6 1.2-1.2-2.4-2.4-1.2 1.2-3.4-3.4"/>',
+  book:'<path d="M3 5.2c3.7-.9 6.9-.4 9 1.3 2.1-1.7 5.3-2.2 9-1.3V19c-3.7-.9-6.9-.4-9 1.2-2.1-1.6-5.3-2.1-9-1.2V5.2Zm9 1.3v13.7"/>',
+  document:'<path d="M5 3h9l5 5v13H5zM14 3v5h5M8 12h8M8 16h6"/>',
+  help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 0 1 5.1.7c0 1.8-2.6 2.2-2.6 4M12 16.9v.2"/>',
+  workspace:'<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.7 8-4.7M12 12.2V21"/>',
+  panel:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>',
+  chevrons:'<path d="m8 9 4-4 4 4m-8 6 4 4 4-4"/>',x:'<path d="m6 6 12 12M6 18 18 6"/>',menu:'<path d="M3 6h18M3 12h18M3 18h18"/>'
+};
+function icon(name) {
+  return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">'+(paths[name]||'')+'</svg>';
+}
+function esc(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+}
+function loadState() {
+  try {
+    const state = JSON.parse(localStorage.getItem(storageKey) || '{}');
+    return state && typeof state === 'object' && !Array.isArray(state) ? state : {};
+  } catch { return {}; }
+}
+window.appState = loadState();
+let persistenceFailed = false;
+function save() {
+  try {localStorage.setItem(storageKey, JSON.stringify(window.appState));}
+  catch {if (!persistenceFailed) toast('Browser storage is unavailable. This session will last until you close the page.');persistenceFailed = true;}
+}
+let toastTimer;
+function toast(message) {
+  clearTimeout(toastTimer);
+  const region = document.getElementById('toast');
+  region.textContent = String(message);
+  toastTimer = setTimeout(()=>region.textContent='',4200);
+}
+function toggleNav(open) {
+  document.body.classList.toggle('nav-open',open);
+  document.getElementById('nav-toggle').setAttribute('aria-expanded',String(open));
+  if(open) document.querySelector('.mobile-close').focus();
+}
+function openModal(title,body) {
+  const dialog = document.getElementById('modal');
+  document.getElementById('modal-title').textContent=title;
+  document.getElementById('modal-body').innerHTML=body;
+  if(!dialog.open) dialog.showModal();
+  dialog.scrollTop=0;
+}
+function closeModal() {const d=document.getElementById('modal');if(d.open)d.close();}
+function route() {
+  const value = location.hash.slice(1);
+  return Object.hasOwn(pages,value) ? value : 'overview';
+}
+let renderedRoute;
+function render() {
+  const key=route(), page=pages[key], changed=renderedRoute!==key;
+  document.title='CiteGraph · '+page.label;
+  document.getElementById('location-label').textContent=page.label;
+  document.querySelectorAll('.nav-link').forEach(a=>{
+    if(a.dataset.page===key) a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  });
+  document.getElementById('main').innerHTML=page.view();
+  if(changed){window.scrollTo(0,0);if(renderedRoute)document.getElementById('main').focus({preventScroll:true});}
+  renderedRoute=key;
+}
+function go(key) {
+  if(key==='graph')key='overview';
+  if(!Object.hasOwn(pages,key))return;
+  closeModal();toggleNav(false);
+  if(location.hash!=='#'+key) history.pushState(null,'','#'+key);
+  render();
+}
+function demoGuide() {
+  const items = [
+    ['overview','Trace an answer','Choose a market and compare brands. Open a creator to inspect the pages and answers behind their ranking.'],
+    ['market','Commission an evaluation','Fund a brief, switch to the creator inbox, claim the profile and publish a disclosed evaluation. Then run the follow-up probes.'],
+    ['licensing','License an archive','Choose creator rights, retrieve an eligible source and trace the resulting royalty.'],
+    ['reader','Research a question','Choose a vertical bundle, read its sources and ask a question of the enrolled archive.'],
+    ['review','Read the product review','See the proposed paid pilot, what the metrics can establish and the conditions for expansion.']
+  ];
+  openModal('Demo guide','<p class="guide-summary">Use the same workspace as a brand, creator, licensee and reader. People, answers, budgets and payments in this demo are fictional. Your actions are saved in this browser.</p>'+items.map(([page,title,description])=>'<button type="button" class="guide-option" data-destination="'+page+'">'+icon(pages[page].icon)+'<span><strong>'+title+'</strong><small>'+description+'</small></span></button>').join(''));
+}
+function workspaceSettings() {
+  openModal('Demo workspace','<p class="settings-copy">Filters, offers, grants, subscriptions and activity are saved on this device. Export a JSON snapshot to inspect your session or reset the workspace to replay the sample.</p><div class="settings-actions"><button class="btn" onclick="exportWorkspace()">Export snapshot</button><button class="btn" onclick="confirmReset()">Reset demo</button></div>');
+}
+function exportWorkspace() {
+  const blob = new Blob([JSON.stringify({product:'CiteGraph',kind:'simulated workspace',exportedAt:new Date().toISOString(),state:window.appState},null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob), link=document.createElement('a');
+  link.href=url;link.download='citegraph-demo-workspace.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function confirmReset() {
+  openModal('Reset this workspace?','<p>This removes the offers, rights changes, subscriptions and activity you created in this browser. The original sample will be available again.</p><div class="settings-actions"><button class="btn" onclick="workspaceSettings()">Keep my workspace</button><button class="btn primary" onclick="resetWorkspace()">Reset demo data</button></div>');
+}
+function resetWorkspace(){window.appState={};save();go('overview');toast('The original demo workspace is ready.');}
+function reviewPage() {
+  return `<section class="intro-head"><span class="eyebrow">CiteGraph / Executive draft v1.0</span><h1>Product review</h1><p>The first sale can stand on the technical work a creator delivers. The citation graph gives a buyer a reason to commission that work and a way to follow it.</p></section>
+  <section class="review-lead"><span class="eyebrow">Recommended first offer</span><h2>Commission one reproducible benchmark.</h2><p>Take one observability buying decision. Show a buyer the exact answers and source pages that put a competitor on the shortlist. Invite an independent author to price a defined test, retain control of the verdict and publish the disclosed result.</p><button class="btn primary" onclick="go('market')">Open sponsorships</button></section>
+  <div class="grid2 review-principles"><article class="card"><span class="eyebrow">Measurement</span><h3>Separate recommendation from citation.</h3><p>A brand and a source appearing in the same answer establishes an association. Count brand recommendations per valid answer and creator citations per source. Preserve the prompt, date, engine, canonical URL and denominator so a buyer can inspect either figure.</p></article>
+  <article class="card"><span class="eyebrow">Editorial independence</span><h3>Release funds for delivery.</h3><p>Agree on the protocol, evidence artifact and disclosure before the creator accepts. A critical or inconclusive result earns the same payment. Compare matched prompt panels at days 7, 30 and 60 and keep an untouched comparison panel when piloting live measurement.</p></article></div>
+  <section class="card pilot"><span class="eyebrow">Proposed 60-day pilot</span><h2>Will a buyer come back?</h2><p>Pitch ten qualified buyers the same evidence pack. Ask them to fund an author-priced offer. The following are proposed thresholds for investing further.</p><dl><div><dt>3 of 10</dt><dd>buyers fund a brief</dd></div><div><dt>2</dt><dd>independent authors publish</dd></div><div><dt>1+</dt><dd>buyer places a paid reorder</dd></div><div><dt>&gt; $0</dt><dd>contribution per completed job after direct costs</dd></div></dl></section>
+  <div class="grid2 review-principles"><article class="card"><span class="eyebrow">Licensing gate</span><h3>Prove someone pays for retrieval.</h3><p>Verify rights per item, define permitted use and support revocation. Test with one paying downstream customer. A retrieval log can support an access royalty. Downstream grounding requires separate evidence.</p></article><article class="card"><span class="eyebrow">Bundle gate</span><h3>Prove readers renew.</h3><p>Measure how often the enrolled corpus can answer subscriber questions with a source passage. Track repeat use and paid month-two renewal before adding verticals or broadening archive coverage.</p></article></div>
+  <p class="muted">The draft leaves scoring weights, prices, fees and payout formulas open. The demo uses illustrative assumptions to make each transaction and denominator inspectable.</p>`;
+}
+function initialize(){
+  document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
+  const groups=Array.from(new Set(Object.values(pages).map(x=>x.group)));
+  document.getElementById('nav').innerHTML=groups.map(group=>'<div class="nav-group"><div class="nav-label">'+group+'</div>'+Object.entries(pages).filter(([,p])=>p.group===group).map(([key,p])=>'<a class="nav-link" href="#'+key+'" data-page="'+key+'">'+icon(p.icon)+'<span>'+p.label+'</span></a>').join('')+'</div>').join('');
+  document.querySelector('.sidebar').addEventListener('click',event=>{const a=event.target.closest('a[href^="#"]');if(a&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey){event.preventDefault();go(a.hash.slice(1));}});
+  document.addEventListener('click',event=>{const target=event.target.closest('[data-destination]');if(target)go(target.dataset.destination);});
+  window.addEventListener('hashchange',()=>{toggleNav(false);closeModal();render();});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&document.body.classList.contains('nav-open')){toggleNav(false);document.getElementById('nav-toggle').focus();}});
+  const dialog=document.getElementById('modal');
+  dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)closeModal();}});
+  render();
+}
+initialize();
+
+</script>
+</body>
+</html>
